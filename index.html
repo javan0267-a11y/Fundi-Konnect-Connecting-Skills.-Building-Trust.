@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Fundi Konnect — Connecting Skills. Building Trust.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ============================================================
+           ROOT VARIABLES — Design System
+           ============================================================ */
+        :root {
+            /* Primary */
+            --color-primary: #2563EB;
+            --color-primary-dark: #1D4ED8;
+            --color-primary-darker: #1E40AF;
+            --color-primary-light: #3B82F6;
+            --color-primary-gradient: linear-gradient(135deg, #2563EB, #1D4ED8);
+
+            /* Secondary */
+            --color-secondary: #F97316;
+            --color-secondary-dark: #EA580C;
+            --color-secondary-gradient: linear-gradient(135deg, #F97316, #EA580C);
+
+            /* Success */
+            --color-success: #10B981;
+            --color-success-dark: #059669;
+            --color-success-gradient: linear-gradient(135deg, #10B981, #059669);
+
+            /* Warning / Error */
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+
+            /* Neutral — Light */
+            --color-bg: #F8FAFC;
+            --color-surface: #FFFFFF;
+            --color-border: #E5E7EB;
+            --color-divider: #CBD5E1;
+            --color-text-primary: #111827;
+            --color-text-secondary: #6B7280;
+            --color-text-disabled: #9CA3AF;
+
+            /* Neutral — Dark */
+            --color-bg-dark: #0F172A;
+            --color-surface-dark: #1E293B;
+            --color-border-dark: #334155;
+            --color-text-primary-dark: #F8FAFC;
+            --color-text-secondary-dark: #CBD5E1;
+
+            /* Status */
+            --color-online: #22C55E;
+            --color-busy: #F59E0B;
+            --color-offline: #9CA3AF;
+
+            /* Typography */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-numbers: 'Space Grotesk', monospace;
+
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.16);
+            --shadow-glow: 0 0 40px rgba(37, 99, 235, 0.25);
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 300ms ease;
+            --transition-slow: 500ms ease;
+            --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* Bottom nav height */
+            --bottom-nav-height: 68px;
+            --status-bar-height: 44px;
+        }
+
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ============================================================
+           APP SHELL
+           ============================================================ */
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Status bar (fake) */
+        .status-bar {
+            height: var(--status-bar-height);
+            min-height: var(--status-bar-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 var(--space-md);
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            flex-shrink: 0;
+            z-index: 100;
+        }
+        .status-bar .time {
+            font-family: var(--font-numbers);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+        .status-bar .icons {
+            display: flex;
+            gap: 6px;
+            font-size: 0.65rem;
+        }
+
+        /* Page container */
+        .page-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: var(--bottom-nav-height);
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .page-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .page-container::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: var(--radius-full);
+        }
+
+        /* ============================================================
+           PAGES
+           ============================================================ */
+        .page {
+            display: none;
+            padding: var(--space-md) var(--space-md) var(--space-xl);
+            animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 100%;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+           SPLASH SCREEN
+           ============================================================ */
+        #splash {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            text-align: center;
+            padding: var(--space-2xl);
+            animation: splashPulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        #splash::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            animation: splashOrbit 8s linear infinite;
+        }
+        @keyframes splashOrbit {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            100% {
+                transform: rotate(360deg) scale(1.1);
+            }
+        }
+        @keyframes splashPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        #splash .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.20);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            font-weight: 900;
+            font-family: var(--font-heading);
+            backdrop-filter: blur(4px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: var(--space-lg);
+            animation: logoBounce 1.8s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes logoBounce {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        #splash h1 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 2;
+        }
+        #splash h1 span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        #splash .tagline {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: var(--space-sm);
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+        #splash .loader {
+            margin-top: var(--space-2xl);
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.20);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+        #splash .loader::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: var(--radius-full);
+            animation: loaderSlide 1.8s ease-in-out infinite;
+        }
+        @keyframes loaderSlide {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 200%;
+            }
+        }
+        #splash .version {
+            position: absolute;
+            bottom: var(--space-xl);
+            font-size: 0.7rem;
+            opacity: 0.4;
+            z-index: 2;
+        }
+
+        /* ============================================================
+           ONBOARDING
+           ============================================================ */
+        .onboarding-slides {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding-top: var(--space-2xl);
+        }
+        .onboarding-slides .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: var(--space-xl) var(--space-md);
+            flex: 1;
+            animation: pageFadeIn 0.4s ease;
+        }
+        .onboarding-slides .slide.active {
+            display: flex;
+        }
+        .onboarding-slides .slide .illustration {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: var(--space-2xl);
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.30);
+            flex-shrink: 0;
+        }
+        .onboarding-slides .slide .illustration.orange {
+            background: var(--color-secondary-gradient);
+            box-shadow: 0 20px 60px rgba(249, 115, 22, 0.30);
+        }
+        .onboarding-slides .slide .illustration.green {
+            background: var(--color-success-gradient);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.30);
+        }
+        .onboarding-slides .slide h2 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+        .onboarding-slides .slide p {
+            color: var(--color-text-secondary);
+            max-width: 320px;
+            font-size: 1rem;
+        }
+        .onboarding-dots {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            padding: var(--space-lg) 0;
+        }
+        .onboarding-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-border);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+        .onboarding-dots .dot.active {
+            background: var(--color-primary);
+            width: 28px;
+            border-radius: var(--radius-full);
+        }
+        .onboarding-actions {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            padding: var(--space-md) 0 var(--space-xl);
+        }
+
+        /* ============================================================
+           AUTH PAGES (Login / Signup)
+           ============================================================ */
+        .auth-page {
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--space-2xl);
+            min-height: 100%;
+        }
+        .auth-page .back-btn {
+            align-self: flex-start;
+            margin-bottom: var(--space-lg);
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            padding: var(--space-sm);
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+            background: var(--color-surface);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+        }
+        .auth-page .back-btn:hover {
+            background: var(--color-bg);
+        }
+        .auth-page .auth-header {
+            margin-bottom: var(--space-2xl);
+        }
+        .auth-page .auth-header h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .auth-page .auth-header p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+        .auth-page .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        .auth-page .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+        .auth-page .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+        .auth-page .form-group input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+        .auth-page .form-group input::placeholder {
+            color: var(--color-text-disabled);
+        }
+        .auth-page .btn-block {
+            width: 100%;
+            justify-content: center;
+            padding: 16px;
+            font-size: 1rem;
+            margin-top: var(--space-md);
+        }
+        .auth-page .auth-footer {
+            text-align: center;
+            margin-top: var(--space-xl);
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+        .auth-page .auth-footer a {
+            color: var(--color-primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .auth-page .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .auth-page .social-login {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+            justify-content: center;
+        }
+        .auth-page .social-login .social-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            transition: all var(--transition-fast);
+            background: var(--color-surface);
+            cursor: pointer;
+        }
+        .auth-page .social-login .social-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+        .auth-page .divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+            color: var(--color-text-disabled);
+            font-size: 0.8rem;
+        }
+        .auth-page .divider::before,
+        .auth-page .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        /* ============================================================
+           HOME DASHBOARD
+           ============================================================ */
+        .home-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+        .home-header .greeting h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .home-header .greeting p {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+        .home-header .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .search-bar-home {
+            display: flex;
+            align-items: center;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-full);
+            padding: 6px 6px 6px 20px;
+            margin-bottom: var(--space-lg);
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+        .search-bar-home:focus-within {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+        .search-bar-home input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--color-text-primary);
+            padding: 10px 0;
+        }
+        .search-bar-home input::placeholder {
+            color: var(--color-text-disabled);
+        }
+        .search-bar-home .search-btn {
+            padding: 10px 20px;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-heading);
+        }
+        .search-bar-home .search-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.30);
+        }
+        .search-bar-home .search-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Quick categories */
+        .quick-categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        .quick-categories .cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-md) var(--space-sm);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            text-align: center;
+        }
+        .quick-categories .cat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
+        }
+        .quick-categories .cat-item .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xs);
+        }
+        .quick-categories .cat-item .icon.plumbing {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--color-primary);
+        }
+        .quick-categories .cat-item .icon.electrical {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--color-warning);
+        }
+        .quick-categories .cat-item .icon.carpentry {
+            background: rgba(146, 64, 14, 0.12);
+            color: #92400E;
+        }
+        .quick-categories .cat-item .icon.painting {
+            background: rgba(139, 92, 246, 0.12);
+            color: #8B5CF6;
+        }
+        .quick-categories .cat-item .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        /* Fundi cards */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+        .section-header h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .section-header .see-all {
+            font-size: 0.8rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .fundi-card-horizontal {
+            display: flex;
+            gap: var(--space-md);
+            overflow-x: auto;
+            padding: var(--space-sm) 0 var(--space-lg);
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+        }
+        .fundi-card-horizontal::-webkit-scrollbar {
+            display: none;
+        }
+        .fundi-card-horizontal .fundi-item {
+            min-width: 200px;
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        .fundi-card-horizontal .fundi-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
+        }
+        .fundi-card-horizontal .fundi-item .top {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+        .fundi-card-horizontal .fundi-item .top .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .fundi-card-horizontal .fundi-item .top .info .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .fundi-card-horizontal .fundi-item .top .info .meta {
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .fundi-card-horizontal .fundi-item .top .info .meta .dot {
+            color: var(--color-online);
+        }
+        .fundi-card-horizontal .fundi-item .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-sm);
+            padding-top: var(--space-sm);
+            border-top: 1px solid var(--color-border);
+        }
+        .fundi-card-horizontal .fundi-item .bottom .price {
+            font-family: var(--font-numbers);
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1rem;
+        }
+        .fundi-card-horizontal .fundi-item .bottom .rating {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .fundi-card-horizontal .fundi-item .bottom .rating i {
+            color: var(--color-warning);
+        }
+
+        /* ============================================================
+           AI ASSISTANT PAGE
+           ============================================================ */
+        .ai-chat {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding-bottom: var(--space-md);
+        }
+        .ai-chat .ai-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+        }
+        .ai-chat .ai-header .ai-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #fff;
+            flex-shrink: 0;
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+            }
+        }
+        .ai-chat .ai-header .ai-info h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .ai-chat .ai-header .ai-info p {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .ai-chat .ai-header .ai-info .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: var(--color-success);
+        }
+        .ai-chat .ai-header .ai-info .status .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-success);
+            animation: pulseDot 1.2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .ai-chat .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+            max-height: 400px;
+        }
+        .ai-chat .chat-messages .msg {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .ai-chat .chat-messages .msg.bot {
+            align-self: flex-start;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-bottom-left-radius: 4px;
+        }
+        .ai-chat .chat-messages .msg.user {
+            align-self: flex-end;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+        .ai-chat .chat-messages .msg .time {
+            font-size: 0.6rem;
+            opacity: 0.6;
+            margin-top: 4px;
+            display: block;
+        }
+        .ai-chat .chat-messages .msg.user .time {
+            text-align: right;
+        }
+
+        .ai-chat .chat-input {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            border-top: 1px solid var(--color-border);
+            background: var(--color-bg);
+            padding-top: var(--space-md);
+        }
+        .ai-chat .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            transition: all var(--transition-fast);
+        }
+        .ai-chat .chat-input input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+        .ai-chat .chat-input input::placeholder {
+            color: var(--color-text-disabled);
+        }
+        .ai-chat .chat-input .send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ai-chat .chat-input .send-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.30);
+        }
+        .ai-chat .chat-input .send-btn:active {
+            transform: scale(0.92);
+        }
+        .ai-chat .chat-input .voice-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ai-chat .chat-input .voice-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        .ai-chat .chat-input .voice-btn.recording {
+            border-color: var(--color-error);
+            color: var(--color-error);
+            animation: pulseRing 1s ease-in-out infinite;
+        }
+        @keyframes pulseRing {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+        }
+
+        /* ============================================================
+           CATEGORIES PAGE
+           ============================================================ */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+        }
+        .categories-grid .cat-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg) var(--space-md);
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+        .categories-grid .cat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
+        }
+        .categories-grid .cat-card .icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+        }
+        .categories-grid .cat-card .label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+        }
+        .categories-grid .cat-card .count {
+            font-size: 0.65rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* ============================================================
+           FUNDI PROFILE PAGE
+           ============================================================ */
+        .profile-header {
+            text-align: center;
+            padding: var(--space-lg) 0;
+        }
+        .profile-header .big-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.30);
+        }
+        .profile-header h2 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        .profile-header .title {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+        .profile-header .rating {
+            margin-top: var(--space-sm);
+            color: var(--color-warning);
+            font-size: 0.95rem;
+        }
+        .profile-header .rating span {
+            color: var(--color-text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        .profile-stats .stat {
+            text-align: center;
+            background: var(--color-surface);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+        }
+        .profile-stats .stat .number {
+            font-family: var(--font-numbers);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .profile-stats .stat .label {
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        .profile-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .profile-section {
+            margin-top: var(--space-lg);
+        }
+        .profile-section h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+        .profile-section .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+        .profile-section .skill-tags .tag {
+            padding: 4px 14px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           NOTIFICATIONS
+           ============================================================ */
+        .notif-item {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--space-sm);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            align-items: flex-start;
+        }
+        .notif-item:hover {
+            border-color: var(--color-primary-light);
+            transform: translateX(4px);
+        }
+        .notif-item .notif-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .notif-item .notif-icon.blue {
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--color-primary);
+        }
+        .notif-item .notif-icon.green {
+            background: rgba(16, 185, 129, 0.10);
+            color: var(--color-success);
+        }
+        .notif-item .notif-icon.orange {
+            background: rgba(249, 115, 22, 0.10);
+            color: var(--color-secondary);
+        }
+        .notif-item .notif-icon.red {
+            background: rgba(239, 68, 68, 0.10);
+            color: var(--color-error);
+        }
+        .notif-item .notif-content {
+            flex: 1;
+        }
+        .notif-item .notif-content .title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .notif-item .notif-content .desc {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .notif-item .notif-content .time {
+            font-size: 0.65rem;
+            color: var(--color-text-disabled);
+        }
+        .notif-item .notif-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+        .notif-item .notif-dot.read {
+            background: var(--color-border);
+        }
+
+        /* ============================================================
+           WALLET
+           ============================================================ */
+        .wallet-balance {
+            background: var(--color-primary-gradient);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            color: #fff;
+            margin-bottom: var(--space-lg);
+            text-align: center;
+        }
+        .wallet-balance .label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        .wallet-balance .amount {
+            font-family: var(--font-numbers);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: var(--space-xs) 0;
+        }
+        .wallet-balance .sub {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .wallet-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+        .wallet-actions .wa {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .wallet-actions .wa:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .wallet-actions .wa .icon {
+            font-size: 1.4rem;
+            margin-bottom: var(--space-xs);
+        }
+        .wallet-actions .wa .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .transaction-item .left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .transaction-item .left .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .transaction-item .left .icon.credit {
+            background: rgba(16, 185, 129, 0.10);
+            color: var(--color-success);
+        }
+        .transaction-item .left .icon.debit {
+            background: rgba(239, 68, 68, 0.10);
+            color: var(--color-error);
+        }
+        .transaction-item .left .info .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .transaction-item .left .info .date {
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+        }
+        .transaction-item .amount {
+            font-family: var(--font-numbers);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .transaction-item .amount.credit {
+            color: var(--color-success);
+        }
+        .transaction-item .amount.debit {
+            color: var(--color-error);
+        }
+
+        /* ============================================================
+           SETTINGS
+           ============================================================ */
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .settings-item:hover {
+            padding-left: var(--space-sm);
+        }
+        .settings-item .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            background: var(--color-bg);
+            color: var(--color-text-secondary);
+        }
+        .settings-item .info {
+            flex: 1;
+        }
+        .settings-item .info .title {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .settings-item .info .desc {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+        .settings-item .arrow {
+            color: var(--color-text-disabled);
+            font-size: 0.8rem;
+        }
+        .settings-item .toggle {
+            width: 44px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background: var(--color-border);
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            flex-shrink: 0;
+        }
+        .settings-item .toggle.active {
+            background: var(--color-primary);
+        }
+        .settings-item .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            top: 3px;
+            left: 3px;
+            transition: all var(--transition-spring);
+            box-shadow: var(--shadow-sm);
+        }
+        .settings-item .toggle.active::after {
+            left: 23px;
+        }
+
+        /* ============================================================
+           BOTTOM NAVIGATION
+           ============================================================ */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--bottom-nav-height);
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 var(--space-sm);
+            z-index: 200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 12px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            min-width: 48px;
+            background: transparent;
+            border: none;
+            font-family: var(--font-body);
+        }
+        .bottom-nav .nav-item .icon {
+            font-size: 1.2rem;
+            color: var(--color-text-disabled);
+            transition: all var(--transition-base);
+        }
+        .bottom-nav .nav-item .label {
+            font-size: 0.55rem;
+            font-weight: 600;
+            color: var(--color-text-disabled);
+            transition: all var(--transition-base);
+        }
+        .bottom-nav .nav-item.active .icon {
+            color: var(--color-primary);
+        }
+        .bottom-nav .nav-item.active .label {
+            color: var(--color-primary);
+        }
+        .bottom-nav .nav-item .badge {
+            position: absolute;
+            top: 0;
+            right: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--color-error);
+            color: #fff;
+            font-size: 0.55rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-4px);
+        }
+        .bottom-nav .nav-item .ripple-nav {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.15);
+            transform: scale(0);
+            animation: rippleNav 0.6s ease-out;
+            pointer-events: none;
+        }
+        @keyframes rippleNav {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================================
+           BOOKING FLOW (Modal)
+           ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.50);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 500;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            animation: modalFade 0.3s ease;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal-sheet {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            max-width: 480px;
+            width: 100%;
+            padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: sheetUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: bottom;
+        }
+        @keyframes sheetUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-sheet .handle {
+            width: 40px;
+            height: 4px;
+            background: var(--color-border);
+            border-radius: var(--radius-full);
+            margin: 0 auto var(--space-lg);
+        }
+        .modal-sheet h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: var(--space-sm);
+        }
+        .modal-sheet .sub {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-lg);
+        }
+        .modal-sheet .form-group {
+            margin-bottom: var(--space-md);
+        }
+        .modal-sheet .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+        .modal-sheet .form-group input,
+        .modal-sheet .form-group select,
+        .modal-sheet .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+        .modal-sheet .form-group input:focus,
+        .modal-sheet .form-group select:focus,
+        .modal-sheet .form-group textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+        .modal-sheet .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal-sheet .btn-block {
+            width: 100%;
+            justify-content: center;
+            padding: 14px;
+            font-size: 1rem;
+            margin-top: var(--space-md);
+        }
+        .modal-sheet .close-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-md);
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: var(--space-sm);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            width: 100%;
+            font-weight: 500;
+        }
+        .modal-sheet .close-btn:hover {
+            background: var(--color-border);
+        }
+
+        /* ============================================================
+           RESPONSIVE & DARK MODE
+           ============================================================ */
+        body.dark-mode #app {
+            background: var(--color-bg-dark);
+        }
+        body.dark-mode .status-bar {
+            background: var(--color-surface-dark);
+            border-bottom-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .status-bar .time {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .page {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .page .section-header h4 {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .bottom-nav {
+            background: var(--color-surface-dark);
+            border-top-color: var(--color-border-dark);
+        }
+        body.dark-mode .bottom-nav .nav-item .icon {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .bottom-nav .nav-item .label {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .bottom-nav .nav-item.active .icon,
+        body.dark-mode .bottom-nav .nav-item.active .label {
+            color: var(--color-primary-light);
+        }
+        body.dark-mode .fundi-card-horizontal .fundi-item {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .fundi-card-horizontal .fundi-item .bottom {
+            border-top-color: var(--color-border-dark);
+        }
+        body.dark-mode .quick-categories .cat-item {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .quick-categories .cat-item .label {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .search-bar-home {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .search-bar-home input {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .search-bar-home input::placeholder {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .ai-chat .ai-header {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .ai-chat .chat-messages .msg.bot {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .ai-chat .chat-input {
+            background: var(--color-bg-dark);
+            border-top-color: var(--color-border-dark);
+        }
+        body.dark-mode .ai-chat .chat-input input {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .ai-chat .chat-input .voice-btn {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .categories-grid .cat-card {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .categories-grid .cat-card .label {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .categories-grid .cat-card .count {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .profile-stats .stat {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .profile-stats .stat .number {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .profile-stats .stat .label {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .profile-section .skill-tags .tag {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .notif-item {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .notif-item .notif-content .title {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .notif-item .notif-content .desc {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .wallet-actions .wa {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .wallet-actions .wa .label {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .transaction-item {
+            border-bottom-color: var(--color-border-dark);
+        }
+        body.dark-mode .transaction-item .left .info .name {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .transaction-item .left .info .date {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .settings-item {
+            border-bottom-color: var(--color-border-dark);
+        }
+        body.dark-mode .settings-item .info .title {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .settings-item .info .desc {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .modal-sheet {
+            background: var(--color-surface-dark);
+        }
+        body.dark-mode .modal-sheet .sub {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .modal-sheet .form-group input,
+        body.dark-mode .modal-sheet .form-group select,
+        body.dark-mode .modal-sheet .form-group textarea {
+            background: var(--color-bg-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .modal-sheet .close-btn {
+            background: var(--color-bg-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .auth-page .form-group input {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .auth-page .social-login .social-btn {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .auth-page .back-btn {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .onboarding-slides .slide p {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .onboarding-dots .dot {
+            background: var(--color-border-dark);
+        }
+        body.dark-mode .onboarding-dots .dot.active {
+            background: var(--color-primary-light);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 480px) {
+            #app {
+                max-width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .quick-categories {
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--space-sm);
+            }
+            .quick-categories .cat-item .label {
+                font-size: 0.6rem;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-sm);
+            }
+            .wallet-actions {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-sm);
+            }
+            .profile-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-sm);
+            }
+            .fundi-card-horizontal .fundi-item {
+                min-width: 170px;
+            }
+            .modal-sheet {
+                padding: var(--space-lg) var(--space-md) var(--space-xl);
+            }
+            .auth-page .auth-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            #app {
+                max-width: 420px;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-xl);
+                margin-top: 20px;
+                margin-bottom: 20px;
+                max-height: 90vh;
+            }
+            body {
+                background: #0a0a0f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+            }
+            body.dark-mode {
+                background: #050508;
+            }
+        }
+
+        @media (min-width: 769px) {
+            #app {
+                max-width: 420px;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-xl);
+                margin-top: 30px;
+                margin-bottom: 30px;
+                max-height: 90vh;
+            }
+            body {
+                background: #0a0a0f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+            }
+            body.dark-mode {
+                background: #050508;
+            }
+        }
+
+        /* ============================================================
+           MISC UTILITIES
+           ============================================================ */
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-sm {
+            margin-top: var(--space-sm);
+        }
+        .mt-md {
+            margin-top: var(--space-md);
+        }
+        .mt-lg {
+            margin-top: var(--space-lg);
+        }
+        .mb-sm {
+            margin-bottom: var(--space-sm);
+        }
+        .mb-md {
+            margin-bottom: var(--space-md);
+        }
+        .mb-lg {
+            margin-bottom: var(--space-lg);
+        }
+        .gap-sm {
+            gap: var(--space-sm);
+        }
+        .gap-md {
+            gap: var(--space-md);
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scrollable category pills */
+        .category-pills {
+            display: flex;
+            gap: var(--space-sm);
+            overflow-x: auto;
+            padding: var(--space-sm) 0 var(--space-md);
+            -webkit-overflow-scrolling: touch;
+        }
+        .category-pills::-webkit-scrollbar {
+            display: none;
+        }
+        .category-pills .pill {
+            padding: 6px 18px;
+            border-radius: var(--radius-full);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--color-text-secondary);
+            font-family: var(--font-body);
+        }
+        .category-pills .pill:hover {
+            border-color: var(--color-primary-light);
+        }
+        .category-pills .pill.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        body.dark-mode .category-pills .pill {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .category-pills .pill.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- ==========================================================
+        STATUS BAR (fake)
+        ========================================================== -->
+        <div class="status-bar" id="statusBar">
+            <span class="time" id="statusTime">9:41</span>
+            <span class="icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </span>
+        </div>
+
+        <!-- ==========================================================
+        PAGE CONTAINER
+        ========================================================== -->
+        <div class="page-container" id="pageContainer">
+
+            <!-- ========== SPLASH ========== -->
+            <div class="page active" id="splash" data-page="splash">
+                <div class="logo-icon">FK</div>
+                <h1>Fundi<span>Konnect</span></h1>
+                <p class="tagline">Connecting Skills. Building Trust.</p>
+                <div class="loader"></div>
+                <span class="version">v2.0.0</span>
+            </div>
+
+            <!-- ========== ONBOARDING ========== -->
+            <div class="page" id="onboarding" data-page="onboarding">
+                <div class="onboarding-slides">
+                    <div class="slide active" data-slide="0">
+                        <div class="illustration"><i class="fas fa-tools"></i></div>
+                        <h2>Find Trusted Fundis</h2>
+                        <p>Connect with verified skilled professionals across Africa. Plumbers, electricians, carpenters and more.</p>
+                    </div>
+                    <div class="slide" data-slide="1">
+                        <div class="illustration orange"><i class="fas fa-shield-alt"></i></div>
+                        <h2>Verified &amp; Secure</h2>
+                        <p>Every fundi is vetted. Your payments are protected. Your jobs are guaranteed.</p>
+                    </div>
+                    <div class="slide" data-slide="2">
+                        <div class="illustration green"><i class="fas fa-robot"></i></div>
+                        <h2>AI-Powered Matching</h2>
+                        <p>Get smart recommendations, cost estimates, and instant support from our AI assistant.</p>
+                    </div>
+                    <div class="onboarding-dots" id="onboardingDots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn btn-primary" id="onboardingNext">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div style="text-align:center;padding-bottom:var(--space-xl);">
+                        <span style="font-size:0.8rem;color:var(--color-text-secondary);cursor:pointer;" id="onboardingSkip">Skip →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== LOGIN ========== -->
+            <div class="page" id="login" data-page="login">
+                <div class="auth-page">
+                    <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to continue hiring trusted fundis.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@example.com" value="demo@fundi.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" value="password123" />
+                    </div>
+                    <div style="text-align:right;margin-bottom:var(--space-md);">
+                        <span style="font-size:0.8rem;color:var(--color-primary);cursor:pointer;">Forgot password?</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+                    <div class="divider">or continue with</div>
+                    <div class="social-login">
+                        <div class="social-btn"><i class="fab fa-google"></i></div>
+                        <div class="social-btn"><i class="fab fa-apple"></i></div>
+                        <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+                    </div>
+                    <div class="auth-footer">
+                        Don't have an account? <a id="gotoSignup">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SIGNUP ========== -->
+            <div class="page" id="signup" data-page="signup">
+                <div class="auth-page">
+                    <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join Fundi Konnect and start hiring with confidence.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Mwangi" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a strong password" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+254 700 000 000" />
+                    </div>
+                    <button class="btn btn-secondary btn-block" id="signupBtn">Create Account</button>
+                    <div class="divider">or continue with</div>
+                    <div class="social-login">
+                        <div class="social-btn"><i class="fab fa-google"></i></div>
+                        <div class="social-btn"><i class="fab fa-apple"></i></div>
+                        <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+                    </div>
+                    <div class="auth-footer">
+                        Already have an account? <a id="gotoLogin">Sign In</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== HOME ========== -->
+            <div class="page" id="home" data-page="home">
+                <div class="home-header">
+                    <div class="greeting">
+                        <h3>👋 Hello, James</h3>
+                        <p>Find the best fundis near you</p>
+                    </div>
+                    <div class="avatar" id="profileAvatar">JM</div>
+                </div>
+
+                <div class="search-bar-home">
+                    <input type="text" placeholder="Search for a fundi..." id="homeSearchInput" />
+                    <button class="search-btn" id="homeSearchBtn"><i class="fas fa-search"></i> Search</button>
+                </div>
+
+                <div class="quick-categories">
+                    <div class="cat-item" data-category="plumbing">
+                        <div class="icon plumbing"><i class="fas fa-wrench"></i></div>
+                        <span class="label">Plumbing</span>
+                    </div>
+                    <div class="cat-item" data-category="electrical">
+                        <div class="icon electrical"><i class="fas fa-bolt"></i></div>
+                        <span class="label">Electrical</span>
+                    </div>
+                    <div class="cat-item" data-category="carpentry">
+                        <div class="icon carpentry"><i class="fas fa-hammer"></i></div>
+                        <span class="label">Carpentry</span>
+                    </div>
+                    <div class="cat-item" data-category="painting">
+                        <div class="icon painting"><i class="fas fa-paint-brush"></i></div>
+                        <span class="label">Painting</span>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h4>🔥 Top Rated Fundis</h4>
+                    <span class="see-all" id="seeAllFundis">See all →</span>
+                </div>
+                <div class="fundi-card-horizontal" id="topFundis">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="section-header">
+                    <h4>📋 Recent Jobs</h4>
+                    <span class="see-all">View all</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+                    <div style="display:flex;justify-content:space-between;padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);">
+                        <div><span style="font-weight:600;">Plumbing</span><br /><span style="font-size:0.8rem;color:var(--color-text-secondary);">James Mwangi • 2 hrs ago</span></div>
+                        <span style="color:var(--color-success);font-weight:600;">Completed</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);">
+                        <div><span style="font-weight:600;">Electrical</span><br /><span style="font-size:0.8rem;color:var(--color-text-secondary);">Amina Kariuki • Yesterday</span></div>
+                        <span style="color:var(--color-warning);font-weight:600;">In Progress</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SEARCH ========== -->
+            <div class="page" id="search" data-page="search">
+                <div style="margin-bottom:var(--space-lg);">
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;margin-bottom:var(--space-sm);">🔍 Find a Fundi</h3>
+                    <div class="search-bar-home">
+                        <input type="text" placeholder="Search by name, skill, or location..." id="searchInput" />
+                        <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="category-pills" id="searchPills">
+                    <span class="pill active">All</span>
+                    <span class="pill">Plumbing</span>
+                    <span class="pill">Electrical</span>
+                    <span class="pill">Carpentry</span>
+                    <span class="pill">Painting</span>
+                    <span class="pill">Cleaning</span>
+                    <span class="pill">Mechanics</span>
+                    <span class="pill">Solar</span>
+                </div>
+                <div id="searchResults">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- ========== AI ASSISTANT ========== -->
+            <div class="page" id="ai" data-page="ai">
+                <div class="ai-chat">
+                    <div class="ai-header">
+                        <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                        <div class="ai-info">
+                            <h4>Fundi AI Assistant</h4>
+                            <p>Powered by Fundi Konnect AI</p>
+                            <span class="status"><span class="pulse-dot"></span> Online</span>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="msg bot">
+                            Hello! I'm your Fundi AI assistant. 🚀<br />
+                            I can help you find the right fundi, estimate costs, diagnose issues, and more.
+                            <span class="time">Just now</span>
+                        </div>
+                        <div class="msg bot">
+                            Try asking me: "Find a plumber near me" or "How much to fix a leaking pipe?"
+                            <span class="time">Just now</span>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Ask me anything..." id="chatInput" />
+                        <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+                        <button class="send-btn" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== CHAT (Messages) ========== -->
+            <div class="page" id="chat" data-page="chat">
+                <div style="margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-md);">
+                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="home"><i class="fas fa-arrow-left"></i></button>
+                    <div style="display:flex;align-items:center;gap:var(--space-sm);">
+                        <div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.8rem;">JM</div>
+                        <div>
+                            <div style="font-weight:600;font-size:0.95rem;">James Mwangi</div>
+                            <div style="font-size:0.7rem;color:var(--color-success);display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-online);"></span> Online</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:var(--space-sm);max-height:400px;overflow-y:auto;padding:var(--space-sm) 0;" id="chatMessagesList">
+                    <div style="max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;">
+                        Hi James, I'm available for the plumbing job today. What time works for you?
+                        <span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">10:32 AM</span>
+                    </div>
+                    <div style="max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;">
+                        Great! Can you come at 2 PM?
+                        <span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">10:35 AM</span>
+                    </div>
+                    <div style="max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;">
+                        Sure, I'll be there at 2 PM. See you then!
+                        <span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">10:36 AM</span>
+                    </div>
+                    <div style="max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;">
+                        Perfect. I'll send you the address.
+                        <span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">10:37 AM</span>
+                    </div>
+                </div>
+                <div class="chat-input" style="border-top:1px solid var(--color-border);padding-top:var(--space-md);margin-top:auto;">
+                    <input type="text" placeholder="Type a message..." id="chatMessageInput" />
+                    <button class="send-btn" id="chatMessageSend"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <!-- ========== PROFILE (Settings) ========== -->
+            <div class="page" id="profile" data-page="profile">
+                <div style="text-align:center;padding:var(--space-xl) 0;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:var(--color-primary-gradient);margin:0 auto var(--space-md);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(37,99,235,0.30);">JM</div>
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">James Mwangi</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.9rem;">james@example.com</p>
+                    <p style="color:var(--color-text-secondary);font-size:0.85rem;">+254 700 000 000</p>
+                    <div style="display:flex;gap:var(--space-md);justify-content:center;margin-top:var(--space-md);">
+                        <span style="padding:4px 16px;background:var(--color-success-gradient);color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">Verified</span>
+                        <span style="padding:4px 16px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;color:var(--color-text-secondary);">⭐ 4.9</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:var(--space-lg);">
+                    <div class="settings-item" onclick="navigateTo('wallet')">
+                        <div class="icon"><i class="fas fa-wallet"></i></div>
+                        <div class="info">
+                            <div class="title">Wallet</div>
+                            <div class="desc">KSH 12,450.00 balance</div>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="settings-item" onclick="navigateTo('notifications')">
+                        <div class="icon"><i class="fas fa-bell"></i></div>
+                        <div class="info">
+                            <div class="title">Notifications</div>
+                            <div class="desc">3 unread messages</div>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div class="icon"><i class="fas fa-moon"></i></div>
+                        <div class="info">
+                            <div class="title">Dark Mode</div>
+                            <div class="desc">Switch theme</div>
+                        </div>
+                        <div class="toggle" id="darkModeToggle"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="info">
+                            <div class="title">Privacy &amp; Security</div>
+                            <div class="desc">Manage your data</div>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div class="icon"><i class="fas fa-life-ring"></i></div>
+                        <div class="info">
+                            <div class="title">Help &amp; Support</div>
+                            <div class="desc">FAQs, contact us</div>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="settings-item" style="border-bottom:none;">
+                        <div class="icon" style="background:rgba(239,68,68,0.10);color:var(--color-error);"><i class="fas fa-sign-out-alt"></i></div>
+                        <div class="info">
+                            <div class="title" style="color:var(--color-error);">Log Out</div>
+                            <div class="desc">Sign out of your account</div>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                </div>
+
+                <div style="text-align:center;padding:var(--space-xl) 0 var(--space-lg);">
+                    <span style="font-size:0.7rem;color:var(--color-text-disabled);">Fundi Konnect v2.0.0</span>
+                </div>
+            </div>
+
+            <!-- ========== CATEGORIES (Hidden nav target) ========== -->
+            <div class="page" id="categories" data-page="categories">
+                <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;margin-bottom:var(--space-md);">📂 All Categories</h3>
+                <div class="categories-grid">
+                    <div class="cat-card" data-category="plumbing"><div class="icon">🔧</div><span class="label">Plumbing</span><span class="count">142 fundis</span></div>
+                    <div class="cat-card" data-category="electrical"><div class="icon">⚡</div><span class="label">Electrical</span><span class="count">98 fundis</span></div>
+                    <div class="cat-card" data-category="carpentry"><div class="icon">🪚</div><span class="label">Carpentry</span><span class="count">76 fundis</span></div>
+                    <div class="cat-card" data-category="painting"><div class="icon">🎨</div><span class="label">Painting</span><span class="count">63 fundis</span></div>
+                    <div class="cat-card" data-category="cleaning"><div class="icon">🧹</div><span class="label">Cleaning</span><span class="count">54 fundis</span></div>
+                    <div class="cat-card" data-category="mechanics"><div class="icon">🔩</div><span class="label">Mechanics</span><span class="count">41 fundis</span></div>
+                    <div class="cat-card" data-category="solar"><div class="icon">☀️</div><span class="label">Solar</span><span class="count">29 fundis</span></div>
+                    <div class="cat-card" data-category="cctv"><div class="icon">📹</div><span class="label">CCTV</span><span class="count">37 fundis</span></div>
+                    <div class="cat-card" data-category="networking"><div class="icon">🌐</div><span class="label">Networking</span><span class="count">22 fundis</span></div>
+                </div>
+            </div>
+
+            <!-- ========== NOTIFICATIONS ========== -->
+            <div class="page" id="notifications" data-page="notifications">
+                <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="profile"><i class="fas fa-arrow-left"></i></button>
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">🔔 Notifications</h3>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="notif-content">
+                        <div class="title">Job Completed</div>
+                        <div class="desc">Your plumbing job with James Mwangi has been completed successfully.</div>
+                        <div class="time">2 hours ago</div>
+                    </div>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-icon blue"><i class="fas fa-user-plus"></i></div>
+                    <div class="notif-content">
+                        <div class="title">New Fundi Available</div>
+                        <div class="desc">A new electrician, Samuel Ochieng, has joined near your area.</div>
+                        <div class="time">5 hours ago</div>
+                    </div>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-icon orange"><i class="fas fa-wallet"></i></div>
+                    <div class="notif-content">
+                        <div class="title">Payment Received</div>
+                        <div class="desc">You received KSH 1,200 from John Doe for carpentry work.</div>
+                        <div class="time">Yesterday</div>
+                    </div>
+                    <div class="notif-dot read"></div>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="notif-content">
+                        <div class="title">Booking Reminder</div>
+                        <div class="desc">Your booking with Amina Kariuki is scheduled for tomorrow at 9 AM.</div>
+                        <div class="time">Yesterday</div>
+                    </div>
+                    <div class="notif-dot read"></div>
+                </div>
+            </div>
+
+            <!-- ========== WALLET ========== -->
+            <div class="page" id="wallet" data-page="wallet">
+                <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="profile"><i class="fas fa-arrow-left"></i></button>
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">💳 Wallet</h3>
+                </div>
+                <div class="wallet-balance">
+                    <div class="label">Available Balance</div>
+                    <div class="amount">KSH 12,450</div>
+                    <div class="sub">📈 +8.5% from last month</div>
+                </div>
+                <div class="wallet-actions">
+                    <div class="wa"><div class="icon">📤</div><div class="label">Send</div></div>
+                    <div class="wa"><div class="icon">📥</div><div class="label">Receive</div></div>
+                    <div class="wa"><div class="icon">💳</div><div class="label">Withdraw</div></div>
+                </div>
+                <h5 style="font-family:var(--font-heading);font-weight:600;margin-bottom:var(--space-md);">Recent Transactions</h5>
+                <div class="transaction-item">
+                    <div class="left">
+                        <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
+                        <div class="info"><div class="name">Payment from John</div><div class="date">Today, 10:30 AM</div></div>
+                    </div>
+                    <div class="amount credit">+KSH 1,200</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="left">
+                        <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
+                        <div class="info"><div class="name">Booking fee</div><div class="date">Yesterday, 4:15 PM</div></div>
+                    </div>
+                    <div class="amount debit">-KSH 450</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="left">
+                        <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
+                        <div class="info"><div class="name">Payment from Amina</div><div class="date">Yesterday, 2:00 PM</div></div>
+                    </div>
+                    <div class="amount credit">+KSH 800</div>
+                </div>
+                <div class="transaction-item" style="border-bottom:none;">
+                    <div class="left">
+                        <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
+                        <div class="info"><div class="name">Withdrawal</div><div class="date">2 days ago</div></div>
+                    </div>
+                    <div class="amount debit">-KSH 2,000</div>
+                </div>
+            </div>
+
+            <!-- ========== FUNDI PROFILE (modal) ========== -->
+            <!-- Rendered dynamically -->
+
+        </div>
+
+        <!-- ==========================================================
+        BOTTOM NAVIGATION
+        ========================================================== -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-nav="home" data-label="Home">
+                <i class="fas fa-home icon"></i>
+                <span class="label">Home</span>
+            </button>
+            <button class="nav-item" data-nav="search" data-label="Search">
+                <i class="fas fa-search icon"></i>
+                <span class="label">Search</span>
+            </button>
+            <button class="nav-item" data-nav="ai" data-label="AI">
+                <i class="fas fa-robot icon"></i>
+                <span class="label">AI</span>
+            </button>
+            <button class="nav-item" data-nav="chat" data-label="Chat">
+                <i class="fas fa-comment-dots icon"></i>
+                <span class="label">Chat</span>
+                <span class="badge">2</span>
+            </button>
+            <button class="nav-item" data-nav="profile" data-label="Profile">
+                <i class="fas fa-user icon"></i>
+                <span class="label">Profile</span>
+            </button>
+        </nav>
+
+        <!-- ==========================================================
+        MODAL SHEET (Booking / Profile)
+        ========================================================== -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-sheet" id="modalSheet">
+                <div class="handle"></div>
+                <div id="modalContent">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    JAVASCRIPT — Full App Logic
+    ========================================================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ==========================================================
+            // DATA
+            // ==========================================================
+            const fundisData = [{
+                id: 1,
+                name: 'James Mwangi',
+                skill: 'Plumbing',
+                rating: 4.9,
+                jobs: 142,
+                price: 1200,
+                avatar: 'JM',
+                color: '#2563EB',
+                online: true,
+                distance: '2km'
+            }, {
+                id: 2,
+                name: 'Amina Kariuki',
+                skill: 'Electrical',
+                rating: 4.8,
+                jobs: 98,
+                price: 800,
+                avatar: 'AK',
+                color: '#F97316',
+                online: false,
+                distance: '5km'
+            }, {
+                id: 3,
+                name: 'Samuel Ochieng',
+                skill: 'Carpentry',
+                rating: 4.7,
+                jobs: 76,
+                price: 950,
+                avatar: 'SO',
+                color: '#8B5CF6',
+                online: true,
+                distance: '3km'
+            }, {
+                id: 4,
+                name: 'Grace Wanjiru',
+                skill: 'Painting',
+                rating: 4.9,
+                jobs: 63,
+                price: 700,
+                avatar: 'GW',
+                color: '#10B981',
+                online: true,
+                distance: '4km'
+            }, {
+                id: 5,
+                name: 'David Otieno',
+                skill: 'Cleaning',
+                rating: 4.6,
+                jobs: 54,
+                price: 500,
+                avatar: 'DO',
+                color: '#F59E0B',
+                online: false,
+                distance: '6km'
+            }];
+
+            const chatResponses = [
+                "I can help you with that! Let me find the best fundi for your needs. 🔍",
+                "Great question! Based on your request, I recommend checking out our top-rated fundis in that category.",
+                "That sounds like a job for a skilled professional. I'll connect you with the right match.",
+                "I'm here to help! Would you like me to estimate the cost for that job?",
+                "Perfect! I've found a few fundis near you. Would you like to see their profiles?"
+            ];
+
+            // ==========================================================
+            // STATE
+            // ==========================================================
+            let currentPage = 'splash';
+            let onboardingSlide = 0;
+            let darkMode = false;
+            let isLoggedIn = false;
+
+            // ==========================================================
+            // DOM REFS
+            // ==========================================================
+            const pages = document.querySelectorAll('.page');
+            const navItems = document.querySelectorAll('.nav-item');
+            const pageContainer = document.getElementById('pageContainer');
+            const bottomNav = document.getElementById('bottomNav');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalContent = document.getElementById('modalContent');
+
+            // ==========================================================
+            // NAVIGATION
+            // ==========================================================
+            function navigateTo(pageId, fromNav = false) {
+                // If not logged in and trying to access protected pages, redirect to login
+                const protectedPages = ['home', 'search', 'ai', 'chat', 'profile', 'categories', 'notifications', 'wallet'];
+                if (protectedPages.includes(pageId) && !isLoggedIn && pageId !== 'splash' && pageId !== 'onboarding' &&
+                    pageId !== 'login' && pageId !== 'signup') {
+                    pageId = 'login';
+                }
+
+                // Hide all pages
+                pages.forEach(p => p.classList.remove('active'));
+
+                // Show target page
+                const target = document.getElementById(pageId);
+                if (target) {
+                    target.classList.add('active');
+                    // Re-trigger animation
+                    target.style.animation = 'none';
+                    requestAnimationFrame(() => {
+                        target.style.animation = '';
+                    });
+                }
+
+                currentPage = pageId;
+
+                // Update nav
+                navItems.forEach(item => {
+                    const nav = item.dataset.nav;
+                    item.classList.toggle('active', nav === pageId);
+                });
+
+                // Scroll to top
+                pageContainer.scrollTop = 0;
+
+                // Hide/show bottom nav
+                const hideNavPages = ['splash', 'onboarding', 'login', 'signup'];
+                bottomNav.style.display = hideNavPages.includes(pageId) ? 'none' : 'flex';
+
+                // Close modal if open
+                modalOverlay.classList.remove('open');
+
+                // If home, render fundis
+                if (pageId === 'home') {
+                    renderTopFundis();
+                }
+                if (pageId === 'search') {
+                    renderSearchResults('');
+                }
+            }
+
+            // Expose for inline onclick
+            window.navigateTo = navigateTo;
+
+            // ==========================================================
+            // NAV ITEM CLICKS
+            // ==========================================================
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    const nav = this.dataset.nav;
+                    // Ripple
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple-nav';
+                    const size = Math.max(rect.width, rect.height) * 0.5;
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = (x - size / 2) + 'px';
+                    ripple.style.top = (y - size / 2) + 'px';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+
+                    if (nav && nav !== currentPage) {
+                        navigateTo(nav, true);
+                    }
+                });
+            });
+
+            // ==========================================================
+            // BACK BUTTONS
+            // ==========================================================
+            document.querySelectorAll('.back-btn[data-nav]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nav = this.dataset.nav;
+                    if (nav) navigateTo(nav);
+                });
+            });
+
+            // ==========================================================
+            // SPLASH → ONBOARDING
+            // ==========================================================
+            setTimeout(() => {
+                if (currentPage === 'splash') {
+                    navigateTo('onboarding');
+                }
+            }, 2400);
+
+            // ==========================================================
+            // ONBOARDING
+            // ==========================================================
+            const onboardingDots = document.querySelectorAll('#onboardingDots .dot');
+            const onboardingSlides = document.querySelectorAll('.onboarding-slides .slide');
+
+            function showOnboardingSlide(index) {
+                onboardingSlides.forEach((s, i) => s.classList.toggle('active', i === index));
+                onboardingDots.forEach((d, i) => d.classList.toggle('active', i === index));
+                onboardingSlide = index;
+            }
+
+            document.getElementById('onboardingNext').addEventListener('click', function() {
+                if (onboardingSlide < 2) {
+                    showOnboardingSlide(onboardingSlide + 1);
+                } else {
+                    navigateTo('login');
+                }
+            });
+
+            onboardingDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.slide);
+                    showOnboardingSlide(idx);
+                });
+            });
+
+            document.getElementById('onboardingSkip').addEventListener('click', () => {
+                navigateTo('login');
+            });
+
+            // ==========================================================
+            // AUTH
+            // ==========================================================
+            document.getElementById('gotoSignup').addEventListener('click', () => navigateTo('signup'));
+            document.getElementById('gotoLogin').addEventListener('click', () => navigateTo('login'));
+
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                isLoggedIn = true;
+                navigateTo('home');
+            });
+
+            document.getElementById('signupBtn').addEventListener('click', function() {
+                isLoggedIn = true;
+                navigateTo('home');
+            });
+
+            // Enter key on login/signup
+            document.querySelectorAll('#login input, #signup input').forEach(input => {
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        const btn = this.closest('.auth-page').querySelector('.btn-block');
+                        if (btn) btn.click();
+                    }
+                });
+            });
+
+            // ==========================================================
+            // HOME: Render Top Fundis
+            // ==========================================================
+            function renderTopFundis() {
+                const container = document.getElementById('topFundis');
+                if (!container) return;
+                container.innerHTML = fundisData.map(f => `
+                        <div class="fundi-item" data-id="${f.id}" onclick="openFundiProfile(${f.id})">
+                            <div class="top">
+                                <div class="avatar" style="background:${f.color};">${f.avatar}</div>
+                                <div class="info">
+                                    <div class="name">${f.name}</div>
+                                    <div class="meta">
+                                        <span><span class="dot" style="color:${f.online ? 'var(--color-online)' : 'var(--color-offline)'};">●</span> ${f.online ? 'Online' : 'Offline'}</span>
+                                        <span>⭐ ${f.rating}</span>
+                                        <span>⚡ ${f.distance}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom">
+                                <div class="price">KSH ${f.price}</div>
+                                <div class="rating"><i class="fas fa-star"></i> ${f.rating}</div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            // ==========================================================
+            // SEARCH
+            // ==========================================================
+            function renderSearchResults(query) {
+                const container = document.getElementById('searchResults');
+                if (!container) return;
+                const filtered = fundisData.filter(f =>
+                    f.name.toLowerCase().includes(query.toLowerCase()) ||
+                    f.skill.toLowerCase().includes(query.toLowerCase())
+                );
+                if (filtered.length === 0) {
+                    container.innerHTML =
+                        `<div style="text-align:center;padding:var(--space-2xl) 0;color:var(--color-text-secondary);"><i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:var(--space-md);"></i>No fundis found. Try adjusting your search.</div>`;
+                    return;
+                }
+                container.innerHTML = filtered.map(f => `
+                        <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);margin-bottom:var(--space-sm);cursor:pointer;" onclick="openFundiProfile(${f.id})">
+                            <div style="width:48px;height:48px;border-radius:50%;background:${f.color};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem;flex-shrink:0;">${f.avatar}</div>
+                            <div style="flex:1;">
+                                <div style="font-weight:600;">${f.name}</div>
+                                <div style="font-size:0.8rem;color:var(--color-text-secondary);">${f.skill} • ⭐ ${f.rating} • ${f.distance}</div>
+                            </div>
+                            <div style="font-family:var(--font-numbers);font-weight:700;color:var(--color-primary);">KSH ${f.price}</div>
+                        </div>
+                    `).join('');
+            }
+
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const input = document.getElementById('searchInput');
+                renderSearchResults(input.value);
+            });
+
+            document.getElementById('searchInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('searchBtn').click();
+                }
+            });
+
+            // Search pills
+            document.querySelectorAll('#searchPills .pill').forEach(pill => {
+                pill.addEventListener('click', function() {
+                    document.querySelectorAll('#searchPills .pill').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    const val = this.textContent.trim();
+                    if (val === 'All') {
+                        renderSearchResults('');
+                    } else {
+                        renderSearchResults(val);
+                    }
+                    document.getElementById('searchInput').value = val === 'All' ? '' : val;
+                });
+            });
+
+            // Home search
+            document.getElementById('homeSearchBtn').addEventListener('click', function() {
+                const val = document.getElementById('homeSearchInput').value.trim();
+                if (val) {
+                    navigateTo('search');
+                    setTimeout(() => {
+                        document.getElementById('searchInput').value = val;
+                        renderSearchResults(val);
+                    }, 200);
+                }
+            });
+            document.getElementById('homeSearchInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('homeSearchBtn').click();
+                }
+            });
+
+            // See all fundis
+            document.getElementById('seeAllFundis').addEventListener('click', function() {
+                navigateTo('search');
+            });
+
+            // ==========================================================
+            // AI CHAT
+            // ==========================================================
+            function addChatMessage(text, isUser = false) {
+                const container = document.getElementById('chatMessages');
+                const msg = document.createElement('div');
+                msg.className = `msg ${isUser ? 'user' : 'bot'}`;
+                const now = new Date();
+                const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                msg.innerHTML = `${text}<span class="time">${time}</span>`;
+                container.appendChild(msg);
+                container.scrollTop = container.scrollHeight;
+            }
+
+            document.getElementById('chatSendBtn').addEventListener('click', function() {
+                const input = document.getElementById('chatInput');
+                const text = input.value.trim();
+                if (!text) return;
+                addChatMessage(text, true);
+                input.value = '';
+                // Bot response
+                setTimeout(() => {
+                    const response = chatResponses[Math.floor(Math.random() * chatResponses.length)];
+                    addChatMessage(response, false);
+                }, 600 + Math.random() * 600);
+            });
+
+            document.getElementById('chatInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('chatSendBtn').click();
+                }
+            });
+
+            // Voice button
+            const voiceBtn = document.getElementById('voiceBtn');
+            let isRecording = false;
+            voiceBtn.addEventListener('click', function() {
+                isRecording = !isRecording;
+                this.classList.toggle('recording', isRecording);
+                if (isRecording) {
+                    this.innerHTML = '<i class="fas fa-stop"></i>';
+                    addChatMessage('🎤 Listening... Speak now.', false);
+                } else {
+                    this.innerHTML = '<i class="fas fa-microphone"></i>';
+                    setTimeout(() => {
+                        addChatMessage('I heard you! Let me process that. 🧠', false);
+                    }, 400);
+                }
+            });
+
+            // ==========================================================
+            // CHAT MESSAGES (direct chat)
+            // ==========================================================
+            document.getElementById('chatMessageSend').addEventListener('click', function() {
+                const input = document.getElementById('chatMessageInput');
+                const text = input.value.trim();
+                if (!text) return;
+                const container = document.getElementById('chatMessagesList');
+                const msg = document.createElement('div');
+                msg.style.cssText =
+                    'max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;';
+                const now = new Date();
+                const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                msg.innerHTML = `${text}<span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">${time}</span>`;
+                container.appendChild(msg);
+                input.value = '';
+                container.scrollTop = container.scrollHeight;
+
+                // Auto-reply
+                setTimeout(() => {
+                    const reply = document.createElement('div');
+                    reply.style.cssText =
+                        'max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;';
+                    const replies = [
+                        'Got it! I\'ll be there on time. 👍',
+                        'Thanks for confirming! See you soon.',
+                        'Perfect, I\'ll bring my tools. 🔧',
+                        'Great! Can you share your location?',
+                        'Sure, I\'m on my way! 🚗'
+                    ];
+                    reply.innerHTML =
+                        `${replies[Math.floor(Math.random() * replies.length)]}<span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;
+                    container.appendChild(reply);
+                    container.scrollTop = container.scrollHeight;
+                }, 800 + Math.random() * 700);
+            });
+
+            document.getElementById('chatMessageInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('chatMessageSend').click();
+                }
+            });
+
+            // ==========================================================
+            // DARK MODE TOGGLE
+            // ==========================================================
+            const darkToggle = document.getElementById('darkModeToggle');
+            darkToggle.addEventListener('click', function() {
+                darkMode = !darkMode;
+                document.body.classList.toggle('dark-mode', darkMode);
+                this.classList.toggle('active', darkMode);
+                // Update status bar icons
+                const icons = document.querySelector('.status-bar .icons');
+                if (darkMode) {
+                    icons.innerHTML = '<i class="fas fa-moon"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i>';
+                } else {
+                    icons.innerHTML = '<i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i>';
+                }
+            });
+
+            // ==========================================================
+            // FUNDI PROFILE MODAL
+            // ==========================================================
+            window.openFundiProfile = function(id) {
+                const fundi = fundisData.find(f => f.id === id);
+                if (!fundi) return;
+                modalContent.innerHTML = `
+                        <div style="text-align:center;padding:var(--space-md) 0;">
+                            <div style="width:80px;height:80px;border-radius:50%;background:${fundi.color};margin:0 auto var(--space-md);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;">${fundi.avatar}</div>
+                            <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;">${fundi.name}</h3>
+                            <p style="color:var(--color-text-secondary);font-size:0.9rem;">${fundi.skill} • ⭐ ${fundi.rating}</p>
+                            <p style="color:var(--color-text-secondary);font-size:0.85rem;">${fundi.jobs} jobs completed • ${fundi.distance} away</p>
+                            <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-top:var(--space-sm);">
+                                <span style="padding:4px 14px;background:${fundi.online ? 'var(--color-success)' : 'var(--color-offline)'};color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">${fundi.online ? '● Online' : '○ Offline'}</span>
+                                <span style="padding:4px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">Verified</span>
+                            </div>
+                        </div>
+                        <div style="margin:var(--space-md) 0;">
+                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.9rem;margin-bottom:var(--space-sm);">About</h5>
+                            <p style="font-size:0.9rem;color:var(--color-text-secondary);">Experienced ${fundi.skill.toLowerCase()} professional with over ${Math.floor(fundi.jobs / 20)} years of experience. Trusted by ${fundi.jobs} customers.</p>
+                        </div>
+                        <div style="margin:var(--space-md) 0;">
+                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.9rem;margin-bottom:var(--space-sm);">Skills</h5>
+                            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">${fundi.skill}</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Installation</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Repairs</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Maintenance</span>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg);">
+                            <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="openBooking(${fundi.id})">📅 Book Now</button>
+                            <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="closeModal()"><i class="fas fa-times"></i> Close</button>
+                        </div>
+                    `;
+                modalOverlay.classList.add('open');
+            };
+
+            window.closeModal = function() {
+                modalOverlay.classList.remove('open');
+            };
+
+            // ==========================================================
+            // BOOKING MODAL
+            // ==========================================================
+            window.openBooking = function(id) {
+                const fundi = fundisData.find(f => f.id === id);
+                if (!fundi) return;
+                modalContent.innerHTML = `
+                        <h3>📅 Book ${fundi.name}</h3>
+                        <p class="sub">${fundi.skill} • KSH ${fundi.price}/hour • ⭐ ${fundi.rating}</p>
+                        <div class="form-group">
+                            <label>Service Date</label>
+                            <input type="date" value="${new Date().toISOString().split('T')[0]}" />
+                        </div>
+                        <div class="form-group">
+                            <label>Service Time</label>
+                            <select>
+                                <option>9:00 AM</option>
+                                <option selected>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>2:00 PM</option>
+                                <option>3:00 PM</option>
+                                <option>4:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Job Description</label>
+                            <textarea placeholder="Describe what you need help with...">I need help with ${fundi.skill.toLowerCase()} work at my home.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" placeholder="Enter your address" value="Nairobi, Kenya" />
+                        </div>
+                        <button class="btn btn-secondary btn-block" onclick="confirmBooking(${fundi.id})">✅ Confirm Booking — KSH ${fundi.price}</button>
+                        <button class="close-btn" onclick="closeModal()">Cancel</button>
+                    `;
+                modalOverlay.classList.add('open');
+            };
+
+            window.confirmBooking = function(id) {
+                const fundi = fundisData.find(f => f.id === id);
+                if (!fundi) return;
+                modalContent.innerHTML = `
+                        <div style="text-align:center;padding:var(--space-xl) 0;">
+                            <div style="font-size:4rem;margin-bottom:var(--space-md);">🎉</div>
+                            <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.4rem;">Booking Confirmed!</h3>
+                            <p style="color:var(--color-text-secondary);margin:var(--space-sm) 0 var(--space-lg);">You've successfully booked ${fundi.name} for ${fundi.skill}.</p>
+                            <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+                                <button class="btn btn-success" onclick="closeModal();navigateTo('chat');">💬 Chat with Fundi</button>
+                                <button class="btn btn-outline" onclick="closeModal()">Done</button>
+                            </div>
+                        </div>
+                    `;
+            };
+
+            // Close modal on overlay click
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            // ==========================================================
+            // CATEGORY CLICKS (Home)
+            // ==========================================================
+            document.querySelectorAll('.cat-item[data-category]').forEach(item => {
+                item.addEventListener('click', function() {
+                    const cat = this.dataset.category;
+                    navigateTo('search');
+                    setTimeout(() => {
+                        document.getElementById('searchInput').value = cat.charAt(0).toUpperCase() + cat
+                            .slice(1);
+                        document.getElementById('searchBtn').click();
+                        // Activate pill
+                        document.querySelectorAll('#searchPills .pill').forEach(p => p.classList.remove(
+                        'active'));
+                        document.querySelectorAll('#searchPills .pill').forEach(p => {
+                            if (p.textContent.trim().toLowerCase() === cat.toLowerCase()) {
+                                p.classList.add('active');
+                            }
+                        });
+                    }, 200);
+                });
+            });
+
+            // ==========================================================
+            // CATEGORIES GRID CLICKS
+            // ==========================================================
+            document.querySelectorAll('.categories-grid .cat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const cat = this.dataset.category;
+                    navigateTo('search');
+                    setTimeout(() => {
+                        document.getElementById('searchInput').value = cat.charAt(0).toUpperCase() + cat
+                            .slice(1);
+                        document.getElementById('searchBtn').click();
+                        document.querySelectorAll('#searchPills .pill').forEach(p => p.classList.remove(
+                            'active'));
+                        document.querySelectorAll('#searchPills .pill').forEach(p => {
+                            if (p.textContent.trim().toLowerCase() === cat.toLowerCase()) {
+                                p.classList.add('active');
+                            }
+                        });
+                    }, 200);
+                });
+            });
+
+            // ==========================================================
+            // STATUS BAR TIME
+            // ==========================================================
+            function updateStatusTime() {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('statusTime').textContent = `${h}:${m}`;
+            }
+            updateStatusTime();
+            setInterval(updateStatusTime, 30000);
+
+            // ==========================================================
+            // KEYBOARD SHORTCUT: Escape to close modal
+            // ==========================================================
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // ==========================================================
+            // INIT: Show splash, pre-render
+            // ==========================================================
+            // Ensure splash is shown first
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('splash').classList.add('active');
+            bottomNav.style.display = 'none';
+
+            // Pre-render fundis
+            renderTopFundis();
+            renderSearchResults('');
+
+            // Auto-login for demo after onboarding
+            // (user clicks login or signup)
+
+            console.log('🚀 Fundi Konnect App Loaded');
+            console.log('📱 v2.0.0 — Multi-page APK-style experience');
+
+        })();
+    </script>
+
+</body>
+</html>
