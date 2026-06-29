@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
     <title>Fundi Konnect — Connecting Skills. Building Trust.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,31 +10,25 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
         /* ============================================================
-           ROOT VARIABLES — Design System
+           ROOT VARIABLES
            ============================================================ */
         :root {
-            /* Primary */
             --color-primary: #2563EB;
             --color-primary-dark: #1D4ED8;
-            --color-primary-darker: #1E40AF;
             --color-primary-light: #3B82F6;
             --color-primary-gradient: linear-gradient(135deg, #2563EB, #1D4ED8);
 
-            /* Secondary */
             --color-secondary: #F97316;
             --color-secondary-dark: #EA580C;
             --color-secondary-gradient: linear-gradient(135deg, #F97316, #EA580C);
 
-            /* Success */
             --color-success: #10B981;
             --color-success-dark: #059669;
             --color-success-gradient: linear-gradient(135deg, #10B981, #059669);
 
-            /* Warning / Error */
             --color-warning: #F59E0B;
             --color-error: #EF4444;
 
-            /* Neutral — Light */
             --color-bg: #F8FAFC;
             --color-surface: #FFFFFF;
             --color-border: #E5E7EB;
@@ -43,24 +37,20 @@
             --color-text-secondary: #6B7280;
             --color-text-disabled: #9CA3AF;
 
-            /* Neutral — Dark */
             --color-bg-dark: #0F172A;
             --color-surface-dark: #1E293B;
             --color-border-dark: #334155;
             --color-text-primary-dark: #F8FAFC;
             --color-text-secondary-dark: #CBD5E1;
 
-            /* Status */
             --color-online: #22C55E;
             --color-busy: #F59E0B;
             --color-offline: #9CA3AF;
 
-            /* Typography */
             --font-heading: 'Poppins', sans-serif;
             --font-body: 'Inter', sans-serif;
             --font-numbers: 'Space Grotesk', monospace;
 
-            /* Spacing */
             --space-xs: 4px;
             --space-sm: 8px;
             --space-md: 16px;
@@ -69,29 +59,27 @@
             --space-2xl: 48px;
             --space-3xl: 64px;
 
-            /* Radius */
             --radius-sm: 8px;
             --radius-md: 16px;
             --radius-lg: 24px;
             --radius-xl: 32px;
             --radius-full: 9999px;
 
-            /* Shadows */
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
             --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
             --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
             --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.16);
             --shadow-glow: 0 0 40px rgba(37, 99, 235, 0.25);
 
-            /* Transitions */
             --transition-fast: 150ms ease;
             --transition-base: 300ms ease;
             --transition-slow: 500ms ease;
             --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-            /* Bottom nav height */
             --bottom-nav-height: 68px;
             --status-bar-height: 44px;
+            --app-max-width: 1400px;
+            --app-padding: 24px;
         }
 
         /* ============================================================
@@ -110,45 +98,54 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             height: 100%;
-            overflow: hidden;
         }
 
         body {
             font-family: var(--font-body);
-            background: var(--color-bg);
+            background: #eef2f6;
             color: var(--color-text-primary);
             line-height: 1.6;
             height: 100%;
-            overflow: hidden;
-            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
         }
 
         /* ============================================================
-           APP SHELL
+           APP SHELL — LAPTOP OPTIMIZED
            ============================================================ */
         #app {
             display: flex;
             flex-direction: column;
-            height: 100vh;
-            max-width: 480px;
-            margin: 0 auto;
+            width: 100%;
+            max-width: var(--app-max-width);
+            height: 96vh;
+            max-height: 900px;
+            min-height: 600px;
             background: var(--color-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0, 0, 0, 0.04);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.10);
+            transition: all var(--transition-base);
+            margin: 0 auto;
         }
 
-        /* Status bar (fake) */
+        /* ============================================================
+           STATUS BAR (fake) — desktop style
+           ============================================================ */
         .status-bar {
             height: var(--status-bar-height);
             min-height: var(--status-bar-height);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 var(--space-md);
+            padding: 0 var(--space-lg);
             background: var(--color-surface);
             border-bottom: 1px solid var(--color-border);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--color-text-secondary);
             flex-shrink: 0;
@@ -161,21 +158,209 @@
         }
         .status-bar .icons {
             display: flex;
-            gap: 6px;
-            font-size: 0.65rem;
+            gap: 12px;
+            font-size: 0.75rem;
+        }
+        .status-bar .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            color: var(--color-text-primary);
+        }
+        .status-bar .brand-badge span {
+            color: var(--color-primary);
+        }
+        .status-bar .brand-badge .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-success);
+            margin-right: 4px;
         }
 
-        /* Page container */
+        /* ============================================================
+           LAYOUT: SIDEBAR + CONTENT (desktop)
+           ============================================================ */
+        .app-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ============================================================
+           SIDEBAR NAVIGATION (desktop)
+           ============================================================ */
+        .sidebar {
+            width: 220px;
+            min-width: 220px;
+            background: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            padding: var(--space-md) 0;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            overflow-y: auto;
+            transition: all var(--transition-base);
+        }
+        .sidebar .sidebar-brand {
+            padding: 0 var(--space-lg) var(--space-md);
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .sidebar .sidebar-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: var(--font-heading);
+            flex-shrink: 0;
+        }
+        .sidebar .sidebar-brand .brand-text {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--color-text-primary);
+        }
+        .sidebar .sidebar-brand .brand-text span {
+            color: var(--color-primary);
+        }
+
+        .sidebar .nav-group {
+            padding: 0 var(--space-sm);
+        }
+        .sidebar .nav-group .nav-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-disabled);
+            font-weight: 600;
+            padding: var(--space-sm) var(--space-md);
+            margin-top: var(--space-sm);
+        }
+
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            position: relative;
+        }
+        .sidebar .nav-item:hover {
+            background: rgba(37, 99, 235, 0.06);
+            color: var(--color-text-primary);
+        }
+        .sidebar .nav-item.active {
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        .sidebar .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            background: var(--color-primary);
+            border-radius: 0 var(--radius-full) var(--radius-full) 0;
+        }
+        .sidebar .nav-item .icon {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .sidebar .nav-item .badge {
+            margin-left: auto;
+            background: var(--color-error);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            min-width: 20px;
+            text-align: center;
+        }
+        .sidebar .nav-item .badge.green {
+            background: var(--color-success);
+        }
+
+        .sidebar .sidebar-footer {
+            margin-top: auto;
+            padding: var(--space-md) var(--space-lg);
+            border-top: 1px solid var(--color-border);
+            font-size: 0.75rem;
+            color: var(--color-text-disabled);
+        }
+        .sidebar .sidebar-footer .user-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .sidebar .sidebar-footer .user-row .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .sidebar .sidebar-footer .user-row .name {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 0.85rem;
+        }
+        .sidebar .sidebar-footer .user-row .email {
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* ============================================================
+           PAGE CONTAINER
+           ============================================================ */
         .page-container {
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            padding-bottom: var(--bottom-nav-height);
+            padding: var(--space-lg) var(--space-xl) calc(var(--space-xl) + 20px);
+            background: var(--color-bg);
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
         }
         .page-container::-webkit-scrollbar {
-            width: 4px;
+            width: 6px;
+        }
+        .page-container::-webkit-scrollbar-track {
+            background: transparent;
         }
         .page-container::-webkit-scrollbar-thumb {
             background: var(--color-primary);
@@ -187,7 +372,6 @@
            ============================================================ */
         .page {
             display: none;
-            padding: var(--space-md) var(--space-md) var(--space-xl);
             animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             min-height: 100%;
         }
@@ -207,7 +391,7 @@
         }
 
         /* ============================================================
-           SPLASH SCREEN
+           SPLASH (full-screen overlay)
            ============================================================ */
         #splash {
             display: flex;
@@ -222,6 +406,7 @@
             animation: splashPulse 2s ease-in-out infinite;
             position: relative;
             overflow: hidden;
+            border-radius: 0;
         }
         #splash::before {
             content: '';
@@ -251,14 +436,14 @@
             }
         }
         #splash .logo-icon {
-            width: 80px;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.20);
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.15);
             border-radius: var(--radius-lg);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.4rem;
+            font-size: 3rem;
             font-weight: 900;
             font-family: var(--font-heading);
             backdrop-filter: blur(4px);
@@ -279,7 +464,7 @@
         }
         #splash h1 {
             font-family: var(--font-heading);
-            font-size: 2.4rem;
+            font-size: 3rem;
             font-weight: 900;
             letter-spacing: -0.02em;
             position: relative;
@@ -289,7 +474,7 @@
             color: rgba(255, 255, 255, 0.7);
         }
         #splash .tagline {
-            font-size: 1rem;
+            font-size: 1.2rem;
             opacity: 0.8;
             margin-top: var(--space-sm);
             font-weight: 400;
@@ -298,7 +483,7 @@
         }
         #splash .loader {
             margin-top: var(--space-2xl);
-            width: 40px;
+            width: 60px;
             height: 4px;
             background: rgba(255, 255, 255, 0.20);
             border-radius: var(--radius-full);
@@ -327,7 +512,7 @@
         #splash .version {
             position: absolute;
             bottom: var(--space-xl);
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             opacity: 0.4;
             z-index: 2;
         }
@@ -340,6 +525,8 @@
             flex-direction: column;
             height: 100%;
             padding-top: var(--space-2xl);
+            max-width: 600px;
+            margin: 0 auto;
         }
         .onboarding-slides .slide {
             display: none;
@@ -361,7 +548,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+            font-size: 4.5rem;
             color: #fff;
             margin-bottom: var(--space-2xl);
             box-shadow: 0 20px 60px rgba(37, 99, 235, 0.30);
@@ -377,14 +564,14 @@
         }
         .onboarding-slides .slide h2 {
             font-family: var(--font-heading);
-            font-size: 1.6rem;
+            font-size: 2rem;
             font-weight: 800;
             margin-bottom: var(--space-sm);
         }
         .onboarding-slides .slide p {
             color: var(--color-text-secondary);
-            max-width: 320px;
-            font-size: 1rem;
+            max-width: 420px;
+            font-size: 1.1rem;
         }
         .onboarding-dots {
             display: flex;
@@ -393,8 +580,8 @@
             padding: var(--space-lg) 0;
         }
         .onboarding-dots .dot {
-            width: 10px;
-            height: 10px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: var(--color-border);
             transition: all var(--transition-base);
@@ -402,7 +589,7 @@
         }
         .onboarding-dots .dot.active {
             background: var(--color-primary);
-            width: 28px;
+            width: 32px;
             border-radius: var(--radius-full);
         }
         .onboarding-actions {
@@ -413,11 +600,13 @@
         }
 
         /* ============================================================
-           AUTH PAGES (Login / Signup)
+           AUTH PAGES
            ============================================================ */
         .auth-page {
             display: flex;
             flex-direction: column;
+            max-width: 440px;
+            margin: 0 auto;
             padding-top: var(--space-2xl);
             min-height: 100%;
         }
@@ -447,30 +636,30 @@
         }
         .auth-page .auth-header h2 {
             font-family: var(--font-heading);
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 800;
         }
         .auth-page .auth-header p {
             color: var(--color-text-secondary);
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
         .auth-page .form-group {
             margin-bottom: var(--space-lg);
         }
         .auth-page .form-group label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--color-text-secondary);
             margin-bottom: var(--space-xs);
         }
         .auth-page .form-group input {
             width: 100%;
-            padding: 14px 16px;
+            padding: 14px 18px;
             border: 2px solid var(--color-border);
             border-radius: var(--radius-md);
             font-family: var(--font-body);
-            font-size: 0.95rem;
+            font-size: 1rem;
             background: var(--color-surface);
             color: var(--color-text-primary);
             transition: all var(--transition-fast);
@@ -493,7 +682,7 @@
         .auth-page .auth-footer {
             text-align: center;
             margin-top: var(--space-xl);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--color-text-secondary);
         }
         .auth-page .auth-footer a {
@@ -511,14 +700,14 @@
             justify-content: center;
         }
         .auth-page .social-login .social-btn {
-            width: 52px;
-            height: 52px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             border: 2px solid var(--color-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--color-text-secondary);
             transition: all var(--transition-fast);
             background: var(--color-surface);
@@ -535,7 +724,7 @@
             gap: var(--space-md);
             margin: var(--space-lg) 0;
             color: var(--color-text-disabled);
-            font-size: 0.8rem;
+            font-size: 0.85rem;
         }
         .auth-page .divider::before,
         .auth-page .divider::after {
@@ -557,15 +746,15 @@
         .home-header .greeting h3 {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
         }
         .home-header .greeting p {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             color: var(--color-text-secondary);
         }
         .home-header .avatar {
-            width: 44px;
-            height: 44px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: var(--color-primary-gradient);
             display: flex;
@@ -573,10 +762,10 @@
             justify-content: center;
             color: #fff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.2rem;
             cursor: pointer;
             flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.30);
         }
 
         .search-bar-home {
@@ -585,10 +774,11 @@
             background: var(--color-surface);
             border: 2px solid var(--color-border);
             border-radius: var(--radius-full);
-            padding: 6px 6px 6px 20px;
+            padding: 6px 6px 6px 24px;
             margin-bottom: var(--space-lg);
             transition: all var(--transition-fast);
             box-shadow: var(--shadow-sm);
+            max-width: 640px;
         }
         .search-bar-home:focus-within {
             border-color: var(--color-primary);
@@ -600,42 +790,44 @@
             outline: none;
             background: transparent;
             font-family: var(--font-body);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--color-text-primary);
-            padding: 10px 0;
+            padding: 12px 0;
         }
         .search-bar-home input::placeholder {
             color: var(--color-text-disabled);
         }
         .search-bar-home .search-btn {
-            padding: 10px 20px;
+            padding: 12px 28px;
             background: var(--color-primary-gradient);
             color: #fff;
             border-radius: var(--radius-full);
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             border: none;
             cursor: pointer;
             transition: all var(--transition-fast);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             font-family: var(--font-heading);
+            white-space: nowrap;
         }
         .search-bar-home .search-btn:hover {
             transform: scale(1.02);
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.30);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
         }
         .search-bar-home .search-btn:active {
             transform: scale(0.96);
         }
 
-        /* Quick categories */
+        /* Quick categories - desktop grid */
         .quick-categories {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             gap: var(--space-md);
             margin-bottom: var(--space-xl);
+            max-width: 640px;
         }
         .quick-categories .cat-item {
             display: flex;
@@ -655,13 +847,13 @@
             border-color: var(--color-primary-light);
         }
         .quick-categories .cat-item .icon {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: var(--space-xs);
         }
         .quick-categories .cat-item .icon.plumbing {
@@ -681,12 +873,23 @@
             color: #8B5CF6;
         }
         .quick-categories .cat-item .label {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--color-text-secondary);
         }
 
-        /* Fundi cards */
+        /* Two-column layout for home content */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            margin-top: var(--space-lg);
+        }
+        .home-grid .col {
+            display: flex;
+            flex-direction: column;
+        }
+
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -696,75 +899,67 @@
         .section-header h4 {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
         }
         .section-header .see-all {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--color-primary);
             font-weight: 600;
             cursor: pointer;
         }
 
-        .fundi-card-horizontal {
-            display: flex;
+        /* Fundi cards - desktop grid */
+        .fundi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: var(--space-md);
-            overflow-x: auto;
-            padding: var(--space-sm) 0 var(--space-lg);
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x mandatory;
         }
-        .fundi-card-horizontal::-webkit-scrollbar {
-            display: none;
-        }
-        .fundi-card-horizontal .fundi-item {
-            min-width: 200px;
+        .fundi-grid .fundi-item {
             background: var(--color-surface);
             border-radius: var(--radius-md);
             padding: var(--space-md);
             border: 1px solid var(--color-border);
             transition: all var(--transition-base);
             cursor: pointer;
-            scroll-snap-align: start;
-            flex-shrink: 0;
         }
-        .fundi-card-horizontal .fundi-item:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
+        .fundi-grid .fundi-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
             border-color: var(--color-primary-light);
         }
-        .fundi-card-horizontal .fundi-item .top {
+        .fundi-grid .fundi-item .top {
             display: flex;
             align-items: center;
             gap: var(--space-sm);
             margin-bottom: var(--space-sm);
         }
-        .fundi-card-horizontal .fundi-item .top .avatar {
-            width: 40px;
-            height: 40px;
+        .fundi-grid .fundi-item .top .avatar {
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: #fff;
             flex-shrink: 0;
         }
-        .fundi-card-horizontal .fundi-item .top .info .name {
+        .fundi-grid .fundi-item .top .info .name {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
-        .fundi-card-horizontal .fundi-item .top .info .meta {
-            font-size: 0.7rem;
+        .fundi-grid .fundi-item .top .info .meta {
+            font-size: 0.75rem;
             color: var(--color-text-secondary);
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
         }
-        .fundi-card-horizontal .fundi-item .top .info .meta .dot {
+        .fundi-grid .fundi-item .top .info .meta .dot {
             color: var(--color-online);
         }
-        .fundi-card-horizontal .fundi-item .bottom {
+        .fundi-grid .fundi-item .bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -772,48 +967,90 @@
             padding-top: var(--space-sm);
             border-top: 1px solid var(--color-border);
         }
-        .fundi-card-horizontal .fundi-item .bottom .price {
+        .fundi-grid .fundi-item .bottom .price {
             font-family: var(--font-numbers);
             font-weight: 700;
             color: var(--color-primary);
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
-        .fundi-card-horizontal .fundi-item .bottom .rating {
-            font-size: 0.8rem;
+        .fundi-grid .fundi-item .bottom .rating {
+            font-size: 0.85rem;
             color: var(--color-text-secondary);
         }
-        .fundi-card-horizontal .fundi-item .bottom .rating i {
+        .fundi-grid .fundi-item .bottom .rating i {
             color: var(--color-warning);
         }
 
+        /* Recent jobs list */
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        .job-list .job-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-fast);
+        }
+        .job-list .job-item:hover {
+            border-color: var(--color-primary-light);
+        }
+        .job-list .job-item .info .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .job-list .job-item .info .sub {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .job-list .job-item .status {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .job-list .job-item .status.completed {
+            color: var(--color-success);
+        }
+        .job-list .job-item .status.progress {
+            color: var(--color-warning);
+        }
+        .job-list .job-item .status.pending {
+            color: var(--color-primary);
+        }
+
         /* ============================================================
-           AI ASSISTANT PAGE
+           AI CHAT
            ============================================================ */
         .ai-chat {
             display: flex;
             flex-direction: column;
             height: 100%;
-            padding-bottom: var(--space-md);
+            max-height: 600px;
+            min-height: 400px;
         }
         .ai-chat .ai-header {
             display: flex;
             align-items: center;
             gap: var(--space-md);
             margin-bottom: var(--space-lg);
-            padding: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
             background: var(--color-surface);
             border-radius: var(--radius-md);
             border: 1px solid var(--color-border);
         }
         .ai-chat .ai-header .ai-avatar {
-            width: 48px;
-            height: 48px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: var(--color-primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             color: #fff;
             flex-shrink: 0;
             animation: pulseGlow 2s ease-in-out infinite;
@@ -824,28 +1061,28 @@
                 box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3);
             }
             50% {
-                box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+                box-shadow: 0 0 0 16px rgba(37, 99, 235, 0);
             }
         }
         .ai-chat .ai-header .ai-info h4 {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
         .ai-chat .ai-header .ai-info p {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--color-text-secondary);
         }
         .ai-chat .ai-header .ai-info .status {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 0.7rem;
+            gap: 6px;
+            font-size: 0.75rem;
             color: var(--color-success);
         }
         .ai-chat .ai-header .ai-info .status .pulse-dot {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: var(--color-success);
             animation: pulseDot 1.2s ease-in-out infinite;
@@ -868,14 +1105,15 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-md);
-            padding: var(--space-sm) 0;
+            padding: var(--space-md) 0;
+            min-height: 200px;
             max-height: 400px;
         }
         .ai-chat .chat-messages .msg {
-            max-width: 85%;
-            padding: 12px 16px;
+            max-width: 75%;
+            padding: 14px 20px;
             border-radius: var(--radius-md);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             animation: msgIn 0.3s ease;
         }
         @keyframes msgIn {
@@ -901,9 +1139,9 @@
             border-bottom-right-radius: 4px;
         }
         .ai-chat .chat-messages .msg .time {
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             opacity: 0.6;
-            margin-top: 4px;
+            margin-top: 6px;
             display: block;
         }
         .ai-chat .chat-messages .msg.user .time {
@@ -913,18 +1151,19 @@
         .ai-chat .chat-input {
             display: flex;
             gap: var(--space-sm);
-            padding: var(--space-sm) 0;
+            padding: var(--space-md) 0;
             border-top: 1px solid var(--color-border);
             background: var(--color-bg);
             padding-top: var(--space-md);
+            margin-top: auto;
         }
         .ai-chat .chat-input input {
             flex: 1;
-            padding: 12px 16px;
+            padding: 14px 20px;
             border: 2px solid var(--color-border);
             border-radius: var(--radius-full);
             font-family: var(--font-body);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             outline: none;
             background: var(--color-surface);
             color: var(--color-text-primary);
@@ -938,13 +1177,13 @@
             color: var(--color-text-disabled);
         }
         .ai-chat .chat-input .send-btn {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: var(--color-primary-gradient);
             color: #fff;
             border: none;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             cursor: pointer;
             transition: all var(--transition-fast);
             display: flex;
@@ -954,19 +1193,19 @@
         }
         .ai-chat .chat-input .send-btn:hover {
             transform: scale(1.04);
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.30);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
         }
         .ai-chat .chat-input .send-btn:active {
             transform: scale(0.92);
         }
         .ai-chat .chat-input .voice-btn {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             border: 2px solid var(--color-border);
             background: var(--color-surface);
             color: var(--color-text-secondary);
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             cursor: pointer;
             transition: all var(--transition-fast);
             display: flex;
@@ -989,7 +1228,7 @@
                 box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3);
             }
             50% {
-                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+                box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
             }
         }
 
@@ -998,46 +1237,292 @@
            ============================================================ */
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
             gap: var(--space-md);
             padding: var(--space-sm) 0;
         }
         .categories-grid .cat-card {
             background: var(--color-surface);
             border-radius: var(--radius-md);
-            padding: var(--space-lg) var(--space-md);
+            padding: var(--space-xl) var(--space-md);
             text-align: center;
             border: 1px solid var(--color-border);
             transition: all var(--transition-base);
             cursor: pointer;
         }
         .categories-grid .cat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
             border-color: var(--color-primary-light);
         }
         .categories-grid .cat-card .icon {
-            font-size: 2rem;
+            font-size: 2.4rem;
             margin-bottom: var(--space-sm);
         }
         .categories-grid .cat-card .label {
             font-weight: 600;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             display: block;
         }
         .categories-grid .cat-card .count {
-            font-size: 0.65rem;
+            font-size: 0.75rem;
             color: var(--color-text-secondary);
         }
 
         /* ============================================================
-           FUNDI PROFILE PAGE
+           SEARCH PAGE
            ============================================================ */
-        .profile-header {
-            text-align: center;
-            padding: var(--space-lg) 0;
+        .search-page-header {
+            margin-bottom: var(--space-lg);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: center;
         }
-        .profile-header .big-avatar {
+        .search-page-header h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-right: auto;
+        }
+        .search-page-header .search-bar-home {
+            flex: 1;
+            min-width: 280px;
+            margin-bottom: 0;
+        }
+
+        .category-pills {
+            display: flex;
+            gap: var(--space-sm);
+            overflow-x: auto;
+            padding: var(--space-sm) 0 var(--space-md);
+            -webkit-overflow-scrolling: touch;
+            flex-wrap: wrap;
+        }
+        .category-pills::-webkit-scrollbar {
+            display: none;
+        }
+        .category-pills .pill {
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--color-text-secondary);
+            font-family: var(--font-body);
+        }
+        .category-pills .pill:hover {
+            border-color: var(--color-primary-light);
+        }
+        .category-pills .pill.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+
+        .search-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+        }
+        .search-results-grid .result-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .search-results-grid .result-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
+        }
+        .search-results-grid .result-item .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .search-results-grid .result-item .info {
+            flex: 1;
+        }
+        .search-results-grid .result-item .info .name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .search-results-grid .result-item .info .meta {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .search-results-grid .result-item .price {
+            font-family: var(--font-numbers);
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1.05rem;
+        }
+
+        /* ============================================================
+           CHAT PAGE (direct)
+           ============================================================ */
+        .chat-direct {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-height: 600px;
+            min-height: 400px;
+        }
+        .chat-direct .chat-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--space-md);
+        }
+        .chat-direct .chat-header .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .chat-direct .chat-header .info .name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .chat-direct .chat-header .info .status {
+            font-size: 0.75rem;
+            color: var(--color-success);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .chat-direct .chat-header .info .status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-online);
+            display: inline-block;
+        }
+        .chat-direct .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            max-height: 400px;
+        }
+        .chat-direct .chat-messages .msg {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            animation: msgIn 0.3s ease;
+        }
+        .chat-direct .chat-messages .msg.bot {
+            align-self: flex-start;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-direct .chat-messages .msg.user {
+            align-self: flex-end;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-direct .chat-messages .msg .time {
+            font-size: 0.6rem;
+            opacity: 0.6;
+            margin-top: 4px;
+            display: block;
+        }
+        .chat-direct .chat-messages .msg.user .time {
+            text-align: right;
+        }
+        .chat-direct .chat-input {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-md) 0;
+            border-top: 1px solid var(--color-border);
+            background: var(--color-bg);
+            padding-top: var(--space-md);
+            margin-top: auto;
+        }
+        .chat-direct .chat-input input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            transition: all var(--transition-fast);
+        }
+        .chat-direct .chat-input input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+        .chat-direct .chat-input .send-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--color-primary-gradient);
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .chat-direct .chat-input .send-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+        }
+        .chat-direct .chat-input .send-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ============================================================
+           PROFILE / SETTINGS
+           ============================================================ */
+        .profile-header-card {
+            text-align: center;
+            padding: var(--space-xl);
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--space-lg);
+        }
+        .profile-header-card .avatar {
             width: 80px;
             height: 80px;
             border-radius: 50%;
@@ -1050,78 +1535,118 @@
             color: #fff;
             box-shadow: 0 8px 32px rgba(37, 99, 235, 0.30);
         }
-        .profile-header h2 {
+        .profile-header-card h3 {
             font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.4rem;
-        }
-        .profile-header .title {
-            color: var(--color-text-secondary);
-            font-size: 0.9rem;
-        }
-        .profile-header .rating {
-            margin-top: var(--space-sm);
-            color: var(--color-warning);
-            font-size: 0.95rem;
-        }
-        .profile-header .rating span {
-            color: var(--color-text-secondary);
-            font-size: 0.8rem;
-        }
-
-        .profile-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-md);
-            margin: var(--space-lg) 0;
-        }
-        .profile-stats .stat {
-            text-align: center;
-            background: var(--color-surface);
-            padding: var(--space-md);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--color-border);
-        }
-        .profile-stats .stat .number {
-            font-family: var(--font-numbers);
             font-weight: 700;
             font-size: 1.3rem;
         }
-        .profile-stats .stat .label {
+        .profile-header-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+        .profile-header-card .badges {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-top: var(--space-sm);
+        }
+        .profile-header-card .badges span {
+            padding: 4px 16px;
+            border-radius: var(--radius-full);
             font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .profile-header-card .badges .verified {
+            background: var(--color-success-gradient);
+            color: #fff;
+        }
+        .profile-header-card .badges .rating {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
             color: var(--color-text-secondary);
         }
 
-        .profile-actions {
-            display: flex;
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: var(--space-md);
-            margin: var(--space-lg) 0;
         }
-        .profile-actions .btn {
-            flex: 1;
-            justify-content: center;
-        }
-
-        .profile-section {
-            margin-top: var(--space-lg);
-        }
-        .profile-section h5 {
-            font-family: var(--font-heading);
-            font-weight: 600;
-            margin-bottom: var(--space-sm);
-        }
-        .profile-section .skill-tags {
+        .settings-item {
             display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-        }
-        .profile-section .skill-tags .tag {
-            padding: 4px 14px;
-            background: var(--color-bg);
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .settings-item:hover {
+            border-color: var(--color-primary-light);
+            transform: translateX(4px);
+        }
+        .settings-item .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            background: var(--color-bg);
+            color: var(--color-text-secondary);
+        }
+        .settings-item .info {
+            flex: 1;
+        }
+        .settings-item .info .title {
             font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .settings-item .info .desc {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .settings-item .arrow {
+            color: var(--color-text-disabled);
+            font-size: 0.85rem;
+        }
+        .settings-item .toggle {
+            width: 48px;
+            height: 26px;
+            border-radius: var(--radius-full);
+            background: var(--color-border);
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            flex-shrink: 0;
+        }
+        .settings-item .toggle.active {
+            background: var(--color-primary);
+        }
+        .settings-item .toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            top: 3px;
+            left: 3px;
+            transition: all var(--transition-spring);
+            box-shadow: var(--shadow-sm);
+        }
+        .settings-item .toggle.active::after {
+            left: 25px;
+        }
+        .settings-item .icon.danger {
+            background: rgba(239, 68, 68, 0.10);
+            color: var(--color-error);
+        }
+        .settings-item .info .title.danger {
+            color: var(--color-error);
         }
 
         /* ============================================================
@@ -1144,13 +1669,13 @@
             transform: translateX(4px);
         }
         .notif-item .notif-icon {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.1rem;
             flex-shrink: 0;
         }
         .notif-item .notif-icon.blue {
@@ -1174,19 +1699,19 @@
         }
         .notif-item .notif-content .title {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
         .notif-item .notif-content .desc {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--color-text-secondary);
         }
         .notif-item .notif-content .time {
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             color: var(--color-text-disabled);
         }
         .notif-item .notif-dot {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: var(--color-primary);
             flex-shrink: 0;
@@ -1208,17 +1733,17 @@
             text-align: center;
         }
         .wallet-balance .label {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             opacity: 0.7;
         }
         .wallet-balance .amount {
             font-family: var(--font-numbers);
-            font-size: 2.8rem;
+            font-size: 3rem;
             font-weight: 700;
             margin: var(--space-xs) 0;
         }
         .wallet-balance .sub {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             opacity: 0.7;
         }
 
@@ -1238,15 +1763,16 @@
             transition: all var(--transition-fast);
         }
         .wallet-actions .wa:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
         }
         .wallet-actions .wa .icon {
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             margin-bottom: var(--space-xs);
         }
         .wallet-actions .wa .label {
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--color-text-secondary);
         }
@@ -1264,13 +1790,13 @@
             gap: var(--space-md);
         }
         .transaction-item .left .icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 1rem;
             flex-shrink: 0;
         }
         .transaction-item .left .icon.credit {
@@ -1283,16 +1809,16 @@
         }
         .transaction-item .left .info .name {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
         .transaction-item .left .info .date {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: var(--color-text-secondary);
         }
         .transaction-item .amount {
             font-family: var(--font-numbers);
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
         .transaction-item .amount.credit {
             color: var(--color-success);
@@ -1302,161 +1828,7 @@
         }
 
         /* ============================================================
-           SETTINGS
-           ============================================================ */
-        .settings-item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-            padding: var(--space-md) 0;
-            border-bottom: 1px solid var(--color-border);
-            cursor: pointer;
-            transition: all var(--transition-fast);
-        }
-        .settings-item:hover {
-            padding-left: var(--space-sm);
-        }
-        .settings-item .icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-            background: var(--color-bg);
-            color: var(--color-text-secondary);
-        }
-        .settings-item .info {
-            flex: 1;
-        }
-        .settings-item .info .title {
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-        .settings-item .info .desc {
-            font-size: 0.75rem;
-            color: var(--color-text-secondary);
-        }
-        .settings-item .arrow {
-            color: var(--color-text-disabled);
-            font-size: 0.8rem;
-        }
-        .settings-item .toggle {
-            width: 44px;
-            height: 24px;
-            border-radius: var(--radius-full);
-            background: var(--color-border);
-            position: relative;
-            cursor: pointer;
-            transition: all var(--transition-base);
-            flex-shrink: 0;
-        }
-        .settings-item .toggle.active {
-            background: var(--color-primary);
-        }
-        .settings-item .toggle::after {
-            content: '';
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #fff;
-            top: 3px;
-            left: 3px;
-            transition: all var(--transition-spring);
-            box-shadow: var(--shadow-sm);
-        }
-        .settings-item .toggle.active::after {
-            left: 23px;
-        }
-
-        /* ============================================================
-           BOTTOM NAVIGATION
-           ============================================================ */
-        .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: var(--bottom-nav-height);
-            background: var(--color-surface);
-            border-top: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            padding: 0 var(--space-sm);
-            z-index: 200;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-        .bottom-nav .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            padding: 4px 12px;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all var(--transition-base);
-            position: relative;
-            min-width: 48px;
-            background: transparent;
-            border: none;
-            font-family: var(--font-body);
-        }
-        .bottom-nav .nav-item .icon {
-            font-size: 1.2rem;
-            color: var(--color-text-disabled);
-            transition: all var(--transition-base);
-        }
-        .bottom-nav .nav-item .label {
-            font-size: 0.55rem;
-            font-weight: 600;
-            color: var(--color-text-disabled);
-            transition: all var(--transition-base);
-        }
-        .bottom-nav .nav-item.active .icon {
-            color: var(--color-primary);
-        }
-        .bottom-nav .nav-item.active .label {
-            color: var(--color-primary);
-        }
-        .bottom-nav .nav-item .badge {
-            position: absolute;
-            top: 0;
-            right: 4px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--color-error);
-            color: #fff;
-            font-size: 0.55rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform: translateY(-4px);
-        }
-        .bottom-nav .nav-item .ripple-nav {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(37, 99, 235, 0.15);
-            transform: scale(0);
-            animation: rippleNav 0.6s ease-out;
-            pointer-events: none;
-        }
-        @keyframes rippleNav {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-
-        /* ============================================================
-           BOOKING FLOW (Modal)
+           MODAL
            ============================================================ */
         .modal-overlay {
             position: fixed;
@@ -1466,7 +1838,7 @@
             -webkit-backdrop-filter: blur(8px);
             z-index: 500;
             display: none;
-            align-items: flex-end;
+            align-items: center;
             justify-content: center;
             animation: modalFade 0.3s ease;
         }
@@ -1483,22 +1855,23 @@
         }
         .modal-sheet {
             background: var(--color-surface);
-            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-            max-width: 480px;
-            width: 100%;
+            border-radius: var(--radius-xl);
+            max-width: 520px;
+            width: 90%;
             padding: var(--space-xl) var(--space-lg) var(--space-2xl);
-            max-height: 80vh;
+            max-height: 85vh;
             overflow-y: auto;
             animation: sheetUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            transform-origin: bottom;
+            transform-origin: center;
+            box-shadow: var(--shadow-xl);
         }
         @keyframes sheetUp {
             from {
-                transform: translateY(100%);
+                transform: scale(0.92) translateY(20px);
                 opacity: 0;
             }
             to {
-                transform: translateY(0);
+                transform: scale(1) translateY(0);
                 opacity: 1;
             }
         }
@@ -1512,12 +1885,12 @@
         .modal-sheet h3 {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: var(--space-sm);
         }
         .modal-sheet .sub {
             color: var(--color-text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             margin-bottom: var(--space-lg);
         }
         .modal-sheet .form-group {
@@ -1525,7 +1898,7 @@
         }
         .modal-sheet .form-group label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--color-text-secondary);
             margin-bottom: var(--space-xs);
@@ -1538,7 +1911,7 @@
             border: 2px solid var(--color-border);
             border-radius: var(--radius-md);
             font-family: var(--font-body);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             background: var(--color-surface);
             color: var(--color-text-primary);
             outline: none;
@@ -1566,7 +1939,7 @@
             justify-content: center;
             margin-top: var(--space-md);
             color: var(--color-text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
             padding: var(--space-sm);
             border-radius: var(--radius-md);
@@ -1581,8 +1954,95 @@
         }
 
         /* ============================================================
-           RESPONSIVE & DARK MODE
+           BUTTONS (global)
            ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 14px 32px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.01em;
+            border: none;
+            cursor: pointer;
+        }
+        .btn .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .btn-primary {
+            background: var(--color-primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.45);
+            background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(249, 115, 22, 0.45);
+            background: linear-gradient(135deg, #EA580C, #C2410C);
+        }
+        .btn-secondary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-border);
+        }
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background: var(--color-success-gradient);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.45);
+        }
+
+        /* ============================================================
+           DARK MODE
+           ============================================================ */
+        body.dark-mode {
+            background: #0a0a12;
+        }
         body.dark-mode #app {
             background: var(--color-bg-dark);
         }
@@ -1594,31 +2054,53 @@
         body.dark-mode .status-bar .time {
             color: var(--color-text-primary-dark);
         }
+        body.dark-mode .status-bar .brand-badge {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .sidebar {
+            background: var(--color-surface-dark);
+            border-right-color: var(--color-border-dark);
+        }
+        body.dark-mode .sidebar .sidebar-brand .brand-text {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .sidebar .sidebar-brand {
+            border-bottom-color: var(--color-border-dark);
+        }
+        body.dark-mode .sidebar .nav-item {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .sidebar .nav-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .sidebar .nav-item.active {
+            background: rgba(37, 99, 235, 0.15);
+            color: var(--color-primary-light);
+        }
+        body.dark-mode .sidebar .sidebar-footer {
+            border-top-color: var(--color-border-dark);
+        }
+        body.dark-mode .sidebar .sidebar-footer .user-row .name {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .sidebar .sidebar-footer .user-row .email {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .page-container {
+            background: var(--color-bg-dark);
+        }
         body.dark-mode .page {
             color: var(--color-text-primary-dark);
         }
-        body.dark-mode .page .section-header h4 {
+        body.dark-mode .section-header h4 {
             color: var(--color-text-primary-dark);
         }
-        body.dark-mode .bottom-nav {
-            background: var(--color-surface-dark);
-            border-top-color: var(--color-border-dark);
-        }
-        body.dark-mode .bottom-nav .nav-item .icon {
-            color: var(--color-text-secondary-dark);
-        }
-        body.dark-mode .bottom-nav .nav-item .label {
-            color: var(--color-text-secondary-dark);
-        }
-        body.dark-mode .bottom-nav .nav-item.active .icon,
-        body.dark-mode .bottom-nav .nav-item.active .label {
-            color: var(--color-primary-light);
-        }
-        body.dark-mode .fundi-card-horizontal .fundi-item {
+        body.dark-mode .fundi-grid .fundi-item {
             background: var(--color-surface-dark);
             border-color: var(--color-border-dark);
         }
-        body.dark-mode .fundi-card-horizontal .fundi-item .bottom {
+        body.dark-mode .fundi-grid .fundi-item .bottom {
             border-top-color: var(--color-border-dark);
         }
         body.dark-mode .quick-categories .cat-item {
@@ -1671,19 +2153,68 @@
         body.dark-mode .categories-grid .cat-card .count {
             color: var(--color-text-secondary-dark);
         }
-        body.dark-mode .profile-stats .stat {
+        body.dark-mode .search-results-grid .result-item {
             background: var(--color-surface-dark);
             border-color: var(--color-border-dark);
         }
-        body.dark-mode .profile-stats .stat .number {
+        body.dark-mode .search-results-grid .result-item .info .name {
             color: var(--color-text-primary-dark);
         }
-        body.dark-mode .profile-stats .stat .label {
+        body.dark-mode .search-results-grid .result-item .info .meta {
             color: var(--color-text-secondary-dark);
         }
-        body.dark-mode .profile-section .skill-tags .tag {
+        body.dark-mode .category-pills .pill {
             background: var(--color-surface-dark);
             border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .category-pills .pill.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        body.dark-mode .chat-direct .chat-header {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .chat-direct .chat-messages .msg.bot {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .chat-direct .chat-input {
+            background: var(--color-bg-dark);
+            border-top-color: var(--color-border-dark);
+        }
+        body.dark-mode .chat-direct .chat-input input {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .profile-header-card {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .profile-header-card p {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .profile-header-card .badges .rating {
+            background: var(--color-bg-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .settings-item {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+        }
+        body.dark-mode .settings-item .info .title {
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .settings-item .info .desc {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .settings-item .icon {
+            background: var(--color-bg-dark);
             color: var(--color-text-secondary-dark);
         }
         body.dark-mode .notif-item {
@@ -1712,13 +2243,38 @@
         body.dark-mode .transaction-item .left .info .date {
             color: var(--color-text-secondary-dark);
         }
-        body.dark-mode .settings-item {
-            border-bottom-color: var(--color-border-dark);
+        body.dark-mode .job-list .job-item {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
         }
-        body.dark-mode .settings-item .info .title {
+        body.dark-mode .job-list .job-item .info .title {
             color: var(--color-text-primary-dark);
         }
-        body.dark-mode .settings-item .info .desc {
+        body.dark-mode .job-list .job-item .info .sub {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .onboarding-slides .slide p {
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .onboarding-dots .dot {
+            background: var(--color-border-dark);
+        }
+        body.dark-mode .onboarding-dots .dot.active {
+            background: var(--color-primary-light);
+        }
+        body.dark-mode .auth-page .form-group input {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-primary-dark);
+        }
+        body.dark-mode .auth-page .social-login .social-btn {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
+            color: var(--color-text-secondary-dark);
+        }
+        body.dark-mode .auth-page .back-btn {
+            background: var(--color-surface-dark);
+            border-color: var(--color-border-dark);
             color: var(--color-text-secondary-dark);
         }
         body.dark-mode .modal-sheet {
@@ -1739,40 +2295,208 @@
             border-color: var(--color-border-dark);
             color: var(--color-text-secondary-dark);
         }
-        body.dark-mode .auth-page .form-group input {
-            background: var(--color-surface-dark);
-            border-color: var(--color-border-dark);
-            color: var(--color-text-primary-dark);
-        }
-        body.dark-mode .auth-page .social-login .social-btn {
-            background: var(--color-surface-dark);
-            border-color: var(--color-border-dark);
+        body.dark-mode .btn-outline {
             color: var(--color-text-secondary-dark);
-        }
-        body.dark-mode .auth-page .back-btn {
-            background: var(--color-surface-dark);
             border-color: var(--color-border-dark);
-            color: var(--color-text-secondary-dark);
         }
-        body.dark-mode .onboarding-slides .slide p {
-            color: var(--color-text-secondary-dark);
-        }
-        body.dark-mode .onboarding-dots .dot {
-            background: var(--color-border-dark);
-        }
-        body.dark-mode .onboarding-dots .dot.active {
-            background: var(--color-primary-light);
+        body.dark-mode .btn-outline:hover {
+            border-color: var(--color-primary-light);
+            color: var(--color-primary-light);
         }
 
         /* ============================================================
            RESPONSIVE
            ============================================================ */
-        @media (max-width: 480px) {
+        @media (max-width: 1024px) {
+            :root {
+                --app-padding: 16px;
+            }
+            .sidebar {
+                width: 180px;
+                min-width: 180px;
+            }
+            .home-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .fundi-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            }
+            .search-results-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+            }
             #app {
-                max-width: 100%;
+                max-height: 100vh;
+                height: 100vh;
                 border-radius: 0;
                 box-shadow: none;
+                max-width: 100%;
             }
+            .app-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                min-width: unset;
+                flex-direction: row;
+                padding: var(--space-sm) var(--space-md);
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+                overflow-x: auto;
+                overflow-y: visible;
+                height: auto;
+                min-height: 56px;
+                gap: var(--space-xs);
+                flex-wrap: nowrap;
+                align-items: center;
+            }
+            .sidebar .sidebar-brand {
+                padding: 0 var(--space-md) 0 0;
+                border-bottom: none;
+                margin-bottom: 0;
+                flex-shrink: 0;
+                border-right: 1px solid var(--color-border);
+                padding-right: var(--space-md);
+            }
+            .sidebar .sidebar-brand .brand-text {
+                display: none;
+            }
+            .sidebar .nav-group {
+                display: flex;
+                gap: 2px;
+                padding: 0;
+                overflow-x: auto;
+                flex: 1;
+            }
+            .sidebar .nav-group .nav-label {
+                display: none;
+            }
+            .sidebar .nav-item {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                white-space: nowrap;
+                flex-shrink: 0;
+                width: auto;
+            }
+            .sidebar .nav-item .badge {
+                font-size: 0.5rem;
+                padding: 1px 6px;
+                min-width: 16px;
+            }
+            .sidebar .nav-item .label-text {
+                display: none;
+            }
+            .sidebar .nav-item .icon {
+                font-size: 1rem;
+                width: auto;
+            }
+            .sidebar .sidebar-footer {
+                display: none;
+            }
+            .sidebar .nav-item.active::before {
+                display: none;
+            }
+            .sidebar .nav-item.active {
+                background: rgba(37, 99, 235, 0.12);
+                border-radius: var(--radius-full);
+            }
+
+            .page-container {
+                padding: var(--space-md);
+            }
+
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+            .fundi-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .quick-categories {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-results-grid {
+                grid-template-columns: 1fr;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .wallet-actions {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .search-page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-page-header .search-bar-home {
+                min-width: unset;
+            }
+            .auth-page {
+                padding-top: var(--space-xl);
+            }
+            .auth-page .auth-header h2 {
+                font-size: 1.6rem;
+            }
+            #splash .logo-icon {
+                width: 72px;
+                height: 72px;
+                font-size: 2.2rem;
+            }
+            #splash h1 {
+                font-size: 2.2rem;
+            }
+            .onboarding-slides .slide .illustration {
+                width: 140px;
+                height: 140px;
+                font-size: 3.2rem;
+            }
+            .onboarding-slides .slide h2 {
+                font-size: 1.5rem;
+            }
+            .onboarding-slides .slide p {
+                font-size: 0.95rem;
+            }
+            .modal-sheet {
+                max-width: 100%;
+                width: 100%;
+                border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+                max-height: 90vh;
+                margin-top: auto;
+            }
+            .modal-overlay {
+                align-items: flex-end;
+            }
+            @keyframes sheetUp {
+                from {
+                    transform: translateY(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+            .modal-sheet .handle {
+                display: block;
+            }
+            .status-bar .brand-badge {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
             .quick-categories {
                 grid-template-columns: repeat(4, 1fr);
                 gap: var(--space-sm);
@@ -1780,73 +2504,52 @@
             .quick-categories .cat-item .label {
                 font-size: 0.6rem;
             }
+            .quick-categories .cat-item .icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .fundi-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-sm);
+            }
             .categories-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(2, 1fr);
                 gap: var(--space-sm);
             }
             .wallet-actions {
                 grid-template-columns: repeat(3, 1fr);
                 gap: var(--space-sm);
             }
-            .profile-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: var(--space-sm);
+            .search-bar-home {
+                padding: 4px 4px 4px 16px;
             }
-            .fundi-card-horizontal .fundi-item {
-                min-width: 170px;
+            .search-bar-home .search-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
             }
-            .modal-sheet {
-                padding: var(--space-lg) var(--space-md) var(--space-xl);
+            .page-container {
+                padding: var(--space-sm);
             }
-            .auth-page .auth-header h2 {
-                font-size: 1.5rem;
+            .home-header .greeting h3 {
+                font-size: 1.2rem;
             }
-        }
-
-        @media (min-width: 481px) and (max-width: 768px) {
-            #app {
-                max-width: 420px;
-                border-radius: var(--radius-lg);
-                box-shadow: var(--shadow-xl);
-                margin-top: 20px;
-                margin-bottom: 20px;
-                max-height: 90vh;
+            .home-header .avatar {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
             }
-            body {
-                background: #0a0a0f;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100vh;
+            .sidebar .nav-item {
+                padding: 4px 10px;
+                font-size: 0.7rem;
             }
-            body.dark-mode {
-                background: #050508;
-            }
-        }
-
-        @media (min-width: 769px) {
-            #app {
-                max-width: 420px;
-                border-radius: var(--radius-lg);
-                box-shadow: var(--shadow-xl);
-                margin-top: 30px;
-                margin-bottom: 30px;
-                max-height: 90vh;
-            }
-            body {
-                background: #0a0a0f;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100vh;
-            }
-            body.dark-mode {
-                background: #050508;
+            .sidebar .nav-item .icon {
+                font-size: 0.9rem;
             }
         }
 
         /* ============================================================
-           MISC UTILITIES
+           UTILITIES
            ============================================================ */
         .hidden {
             display: none !important;
@@ -1872,12 +2575,6 @@
         .mb-lg {
             margin-bottom: var(--space-lg);
         }
-        .gap-sm {
-            gap: var(--space-sm);
-        }
-        .gap-md {
-            gap: var(--space-md);
-        }
         .flex {
             display: flex;
         }
@@ -1895,58 +2592,39 @@
             display: flex;
             flex-direction: column;
         }
-
-        /* Scrollable category pills */
-        .category-pills {
-            display: flex;
+        .gap-sm {
             gap: var(--space-sm);
+        }
+        .gap-md {
+            gap: var(--space-md);
+        }
+        .gap-lg {
+            gap: var(--space-lg);
+        }
+
+        /* Scrollable container for pills */
+        .scroll-x {
             overflow-x: auto;
-            padding: var(--space-sm) 0 var(--space-md);
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
-        .category-pills::-webkit-scrollbar {
+        .scroll-x::-webkit-scrollbar {
             display: none;
-        }
-        .category-pills .pill {
-            padding: 6px 18px;
-            border-radius: var(--radius-full);
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            font-size: 0.75rem;
-            font-weight: 500;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            color: var(--color-text-secondary);
-            font-family: var(--font-body);
-        }
-        .category-pills .pill:hover {
-            border-color: var(--color-primary-light);
-        }
-        .category-pills .pill.active {
-            background: var(--color-primary);
-            color: #fff;
-            border-color: var(--color-primary);
-        }
-        body.dark-mode .category-pills .pill {
-            background: var(--color-surface-dark);
-            border-color: var(--color-border-dark);
-            color: var(--color-text-secondary-dark);
-        }
-        body.dark-mode .category-pills .pill.active {
-            background: var(--color-primary);
-            color: #fff;
-            border-color: var(--color-primary);
         }
     </style>
 </head>
 <body>
 
     <div id="app">
+
         <!-- ==========================================================
-        STATUS BAR (fake)
+        STATUS BAR
         ========================================================== -->
         <div class="status-bar" id="statusBar">
+            <div class="brand-badge">
+                <span class="dot"></span>
+                Fundi<span>Konnect</span>
+            </div>
             <span class="time" id="statusTime">9:41</span>
             <span class="icons">
                 <i class="fas fa-signal"></i>
@@ -1956,478 +2634,535 @@
         </div>
 
         <!-- ==========================================================
-        PAGE CONTAINER
+        MAIN LAYOUT: SIDEBAR + CONTENT
         ========================================================== -->
-        <div class="page-container" id="pageContainer">
+        <div class="app-layout">
 
-            <!-- ========== SPLASH ========== -->
-            <div class="page active" id="splash" data-page="splash">
-                <div class="logo-icon">FK</div>
-                <h1>Fundi<span>Konnect</span></h1>
-                <p class="tagline">Connecting Skills. Building Trust.</p>
-                <div class="loader"></div>
-                <span class="version">v2.0.0</span>
-            </div>
-
-            <!-- ========== ONBOARDING ========== -->
-            <div class="page" id="onboarding" data-page="onboarding">
-                <div class="onboarding-slides">
-                    <div class="slide active" data-slide="0">
-                        <div class="illustration"><i class="fas fa-tools"></i></div>
-                        <h2>Find Trusted Fundis</h2>
-                        <p>Connect with verified skilled professionals across Africa. Plumbers, electricians, carpenters and more.</p>
-                    </div>
-                    <div class="slide" data-slide="1">
-                        <div class="illustration orange"><i class="fas fa-shield-alt"></i></div>
-                        <h2>Verified &amp; Secure</h2>
-                        <p>Every fundi is vetted. Your payments are protected. Your jobs are guaranteed.</p>
-                    </div>
-                    <div class="slide" data-slide="2">
-                        <div class="illustration green"><i class="fas fa-robot"></i></div>
-                        <h2>AI-Powered Matching</h2>
-                        <p>Get smart recommendations, cost estimates, and instant support from our AI assistant.</p>
-                    </div>
-                    <div class="onboarding-dots" id="onboardingDots">
-                        <span class="dot active" data-slide="0"></span>
-                        <span class="dot" data-slide="1"></span>
-                        <span class="dot" data-slide="2"></span>
-                    </div>
-                    <div class="onboarding-actions">
-                        <button class="btn btn-primary" id="onboardingNext">Next <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                    <div style="text-align:center;padding-bottom:var(--space-xl);">
-                        <span style="font-size:0.8rem;color:var(--color-text-secondary);cursor:pointer;" id="onboardingSkip">Skip →</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== LOGIN ========== -->
-            <div class="page" id="login" data-page="login">
-                <div class="auth-page">
-                    <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
-                    <div class="auth-header">
-                        <h2>Welcome Back</h2>
-                        <p>Sign in to continue hiring trusted fundis.</p>
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" placeholder="you@example.com" value="demo@fundi.com" />
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" placeholder="••••••••" value="password123" />
-                    </div>
-                    <div style="text-align:right;margin-bottom:var(--space-md);">
-                        <span style="font-size:0.8rem;color:var(--color-primary);cursor:pointer;">Forgot password?</span>
-                    </div>
-                    <button class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
-                    <div class="divider">or continue with</div>
-                    <div class="social-login">
-                        <div class="social-btn"><i class="fab fa-google"></i></div>
-                        <div class="social-btn"><i class="fab fa-apple"></i></div>
-                        <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
-                    </div>
-                    <div class="auth-footer">
-                        Don't have an account? <a id="gotoSignup">Sign Up</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== SIGNUP ========== -->
-            <div class="page" id="signup" data-page="signup">
-                <div class="auth-page">
-                    <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
-                    <div class="auth-header">
-                        <h2>Create Account</h2>
-                        <p>Join Fundi Konnect and start hiring with confidence.</p>
-                    </div>
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" placeholder="John Mwangi" />
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" placeholder="you@example.com" />
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" placeholder="Create a strong password" />
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" placeholder="+254 700 000 000" />
-                    </div>
-                    <button class="btn btn-secondary btn-block" id="signupBtn">Create Account</button>
-                    <div class="divider">or continue with</div>
-                    <div class="social-login">
-                        <div class="social-btn"><i class="fab fa-google"></i></div>
-                        <div class="social-btn"><i class="fab fa-apple"></i></div>
-                        <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
-                    </div>
-                    <div class="auth-footer">
-                        Already have an account? <a id="gotoLogin">Sign In</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== HOME ========== -->
-            <div class="page" id="home" data-page="home">
-                <div class="home-header">
-                    <div class="greeting">
-                        <h3>👋 Hello, James</h3>
-                        <p>Find the best fundis near you</p>
-                    </div>
-                    <div class="avatar" id="profileAvatar">JM</div>
+            <!-- ========== SIDEBAR ========== -->
+            <nav class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <div class="logo-icon">FK</div>
+                    <span class="brand-text">Fundi<span>Konnect</span></span>
                 </div>
 
-                <div class="search-bar-home">
-                    <input type="text" placeholder="Search for a fundi..." id="homeSearchInput" />
-                    <button class="search-btn" id="homeSearchBtn"><i class="fas fa-search"></i> Search</button>
+                <div class="nav-group">
+                    <div class="nav-label">Main</div>
+                    <button class="nav-item active" data-nav="home">
+                        <span class="icon"><i class="fas fa-home"></i></span>
+                        <span class="label-text">Home</span>
+                    </button>
+                    <button class="nav-item" data-nav="search">
+                        <span class="icon"><i class="fas fa-search"></i></span>
+                        <span class="label-text">Search</span>
+                    </button>
+                    <button class="nav-item" data-nav="categories">
+                        <span class="icon"><i class="fas fa-th-large"></i></span>
+                        <span class="label-text">Categories</span>
+                    </button>
                 </div>
 
-                <div class="quick-categories">
-                    <div class="cat-item" data-category="plumbing">
-                        <div class="icon plumbing"><i class="fas fa-wrench"></i></div>
-                        <span class="label">Plumbing</span>
-                    </div>
-                    <div class="cat-item" data-category="electrical">
-                        <div class="icon electrical"><i class="fas fa-bolt"></i></div>
-                        <span class="label">Electrical</span>
-                    </div>
-                    <div class="cat-item" data-category="carpentry">
-                        <div class="icon carpentry"><i class="fas fa-hammer"></i></div>
-                        <span class="label">Carpentry</span>
-                    </div>
-                    <div class="cat-item" data-category="painting">
-                        <div class="icon painting"><i class="fas fa-paint-brush"></i></div>
-                        <span class="label">Painting</span>
-                    </div>
+                <div class="nav-group">
+                    <div class="nav-label">AI &amp; Chat</div>
+                    <button class="nav-item" data-nav="ai">
+                        <span class="icon"><i class="fas fa-robot"></i></span>
+                        <span class="label-text">AI Assistant</span>
+                        <span class="badge green">Live</span>
+                    </button>
+                    <button class="nav-item" data-nav="chat">
+                        <span class="icon"><i class="fas fa-comment-dots"></i></span>
+                        <span class="label-text">Messages</span>
+                        <span class="badge">2</span>
+                    </button>
                 </div>
 
-                <div class="section-header">
-                    <h4>🔥 Top Rated Fundis</h4>
-                    <span class="see-all" id="seeAllFundis">See all →</span>
-                </div>
-                <div class="fundi-card-horizontal" id="topFundis">
-                    <!-- Injected by JS -->
+                <div class="nav-group">
+                    <div class="nav-label">Account</div>
+                    <button class="nav-item" data-nav="wallet">
+                        <span class="icon"><i class="fas fa-wallet"></i></span>
+                        <span class="label-text">Wallet</span>
+                    </button>
+                    <button class="nav-item" data-nav="notifications">
+                        <span class="icon"><i class="fas fa-bell"></i></span>
+                        <span class="label-text">Notifications</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="nav-item" data-nav="profile">
+                        <span class="icon"><i class="fas fa-user-cog"></i></span>
+                        <span class="label-text">Profile</span>
+                    </button>
                 </div>
 
-                <div class="section-header">
-                    <h4>📋 Recent Jobs</h4>
-                    <span class="see-all">View all</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
-                    <div style="display:flex;justify-content:space-between;padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);">
-                        <div><span style="font-weight:600;">Plumbing</span><br /><span style="font-size:0.8rem;color:var(--color-text-secondary);">James Mwangi • 2 hrs ago</span></div>
-                        <span style="color:var(--color-success);font-weight:600;">Completed</span>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);">
-                        <div><span style="font-weight:600;">Electrical</span><br /><span style="font-size:0.8rem;color:var(--color-text-secondary);">Amina Kariuki • Yesterday</span></div>
-                        <span style="color:var(--color-warning);font-weight:600;">In Progress</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== SEARCH ========== -->
-            <div class="page" id="search" data-page="search">
-                <div style="margin-bottom:var(--space-lg);">
-                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;margin-bottom:var(--space-sm);">🔍 Find a Fundi</h3>
-                    <div class="search-bar-home">
-                        <input type="text" placeholder="Search by name, skill, or location..." id="searchInput" />
-                        <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
-                    </div>
-                </div>
-                <div class="category-pills" id="searchPills">
-                    <span class="pill active">All</span>
-                    <span class="pill">Plumbing</span>
-                    <span class="pill">Electrical</span>
-                    <span class="pill">Carpentry</span>
-                    <span class="pill">Painting</span>
-                    <span class="pill">Cleaning</span>
-                    <span class="pill">Mechanics</span>
-                    <span class="pill">Solar</span>
-                </div>
-                <div id="searchResults">
-                    <!-- Injected by JS -->
-                </div>
-            </div>
-
-            <!-- ========== AI ASSISTANT ========== -->
-            <div class="page" id="ai" data-page="ai">
-                <div class="ai-chat">
-                    <div class="ai-header">
-                        <div class="ai-avatar"><i class="fas fa-robot"></i></div>
-                        <div class="ai-info">
-                            <h4>Fundi AI Assistant</h4>
-                            <p>Powered by Fundi Konnect AI</p>
-                            <span class="status"><span class="pulse-dot"></span> Online</span>
-                        </div>
-                    </div>
-                    <div class="chat-messages" id="chatMessages">
-                        <div class="msg bot">
-                            Hello! I'm your Fundi AI assistant. 🚀<br />
-                            I can help you find the right fundi, estimate costs, diagnose issues, and more.
-                            <span class="time">Just now</span>
-                        </div>
-                        <div class="msg bot">
-                            Try asking me: "Find a plumber near me" or "How much to fix a leaking pipe?"
-                            <span class="time">Just now</span>
-                        </div>
-                    </div>
-                    <div class="chat-input">
-                        <input type="text" placeholder="Ask me anything..." id="chatInput" />
-                        <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
-                        <button class="send-btn" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== CHAT (Messages) ========== -->
-            <div class="page" id="chat" data-page="chat">
-                <div style="margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-md);">
-                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="home"><i class="fas fa-arrow-left"></i></button>
-                    <div style="display:flex;align-items:center;gap:var(--space-sm);">
-                        <div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.8rem;">JM</div>
+                <div class="sidebar-footer">
+                    <div class="user-row">
+                        <div class="avatar">JM</div>
                         <div>
-                            <div style="font-weight:600;font-size:0.95rem;">James Mwangi</div>
-                            <div style="font-size:0.7rem;color:var(--color-success);display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-online);"></span> Online</div>
+                            <div class="name">James Mwangi</div>
+                            <div class="email">james@fundi.com</div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.65rem;opacity:0.6;">v2.0.0 · Connected</div>
+                </div>
+            </nav>
+
+            <!-- ========== PAGE CONTAINER ========== -->
+            <div class="page-container" id="pageContainer">
+
+                <!-- ===== SPLASH ===== -->
+                <div class="page active" id="splash" data-page="splash">
+                    <div class="logo-icon">FK</div>
+                    <h1>Fundi<span>Konnect</span></h1>
+                    <p class="tagline">Connecting Skills. Building Trust.</p>
+                    <div class="loader"></div>
+                    <span class="version">v2.0.0</span>
+                </div>
+
+                <!-- ===== ONBOARDING ===== -->
+                <div class="page" id="onboarding" data-page="onboarding">
+                    <div class="onboarding-slides">
+                        <div class="slide active" data-slide="0">
+                            <div class="illustration"><i class="fas fa-tools"></i></div>
+                            <h2>Find Trusted Fundis</h2>
+                            <p>Connect with verified skilled professionals across Africa. Plumbers, electricians, carpenters and more.</p>
+                        </div>
+                        <div class="slide" data-slide="1">
+                            <div class="illustration orange"><i class="fas fa-shield-alt"></i></div>
+                            <h2>Verified &amp; Secure</h2>
+                            <p>Every fundi is vetted. Your payments are protected. Your jobs are guaranteed.</p>
+                        </div>
+                        <div class="slide" data-slide="2">
+                            <div class="illustration green"><i class="fas fa-robot"></i></div>
+                            <h2>AI-Powered Matching</h2>
+                            <p>Get smart recommendations, cost estimates, and instant support from our AI assistant.</p>
+                        </div>
+                        <div class="onboarding-dots" id="onboardingDots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                        <div class="onboarding-actions">
+                            <button class="btn btn-primary" id="onboardingNext">Next <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        <div style="text-align:center;padding-bottom:var(--space-xl);">
+                            <span style="font-size:0.9rem;color:var(--color-text-secondary);cursor:pointer;" id="onboardingSkip">Skip →</span>
                         </div>
                     </div>
                 </div>
-                <div style="flex:1;display:flex;flex-direction:column;gap:var(--space-sm);max-height:400px;overflow-y:auto;padding:var(--space-sm) 0;" id="chatMessagesList">
-                    <div style="max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;">
-                        Hi James, I'm available for the plumbing job today. What time works for you?
-                        <span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">10:32 AM</span>
-                    </div>
-                    <div style="max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;">
-                        Great! Can you come at 2 PM?
-                        <span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">10:35 AM</span>
-                    </div>
-                    <div style="max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;">
-                        Sure, I'll be there at 2 PM. See you then!
-                        <span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">10:36 AM</span>
-                    </div>
-                    <div style="max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;">
-                        Perfect. I'll send you the address.
-                        <span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">10:37 AM</span>
-                    </div>
-                </div>
-                <div class="chat-input" style="border-top:1px solid var(--color-border);padding-top:var(--space-md);margin-top:auto;">
-                    <input type="text" placeholder="Type a message..." id="chatMessageInput" />
-                    <button class="send-btn" id="chatMessageSend"><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </div>
 
-            <!-- ========== PROFILE (Settings) ========== -->
-            <div class="page" id="profile" data-page="profile">
-                <div style="text-align:center;padding:var(--space-xl) 0;">
-                    <div style="width:80px;height:80px;border-radius:50%;background:var(--color-primary-gradient);margin:0 auto var(--space-md);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(37,99,235,0.30);">JM</div>
-                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">James Mwangi</h3>
-                    <p style="color:var(--color-text-secondary);font-size:0.9rem;">james@example.com</p>
-                    <p style="color:var(--color-text-secondary);font-size:0.85rem;">+254 700 000 000</p>
-                    <div style="display:flex;gap:var(--space-md);justify-content:center;margin-top:var(--space-md);">
-                        <span style="padding:4px 16px;background:var(--color-success-gradient);color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">Verified</span>
-                        <span style="padding:4px 16px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;color:var(--color-text-secondary);">⭐ 4.9</span>
-                    </div>
-                </div>
-
-                <div style="margin-top:var(--space-lg);">
-                    <div class="settings-item" onclick="navigateTo('wallet')">
-                        <div class="icon"><i class="fas fa-wallet"></i></div>
-                        <div class="info">
-                            <div class="title">Wallet</div>
-                            <div class="desc">KSH 12,450.00 balance</div>
+                <!-- ===== LOGIN ===== -->
+                <div class="page" id="login" data-page="login">
+                    <div class="auth-page">
+                        <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
+                        <div class="auth-header">
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to continue hiring trusted fundis.</p>
                         </div>
-                        <i class="fas fa-chevron-right arrow"></i>
-                    </div>
-                    <div class="settings-item" onclick="navigateTo('notifications')">
-                        <div class="icon"><i class="fas fa-bell"></i></div>
-                        <div class="info">
-                            <div class="title">Notifications</div>
-                            <div class="desc">3 unread messages</div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com" value="demo@fundi.com" />
                         </div>
-                        <i class="fas fa-chevron-right arrow"></i>
-                    </div>
-                    <div class="settings-item">
-                        <div class="icon"><i class="fas fa-moon"></i></div>
-                        <div class="info">
-                            <div class="title">Dark Mode</div>
-                            <div class="desc">Switch theme</div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="••••••••" value="password123" />
                         </div>
-                        <div class="toggle" id="darkModeToggle"></div>
-                    </div>
-                    <div class="settings-item">
-                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
-                        <div class="info">
-                            <div class="title">Privacy &amp; Security</div>
-                            <div class="desc">Manage your data</div>
+                        <div style="text-align:right;margin-bottom:var(--space-md);">
+                            <span style="font-size:0.85rem;color:var(--color-primary);cursor:pointer;">Forgot password?</span>
                         </div>
-                        <i class="fas fa-chevron-right arrow"></i>
-                    </div>
-                    <div class="settings-item">
-                        <div class="icon"><i class="fas fa-life-ring"></i></div>
-                        <div class="info">
-                            <div class="title">Help &amp; Support</div>
-                            <div class="desc">FAQs, contact us</div>
+                        <button class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+                        <div class="divider">or continue with</div>
+                        <div class="social-login">
+                            <div class="social-btn"><i class="fab fa-google"></i></div>
+                            <div class="social-btn"><i class="fab fa-apple"></i></div>
+                            <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
                         </div>
-                        <i class="fas fa-chevron-right arrow"></i>
-                    </div>
-                    <div class="settings-item" style="border-bottom:none;">
-                        <div class="icon" style="background:rgba(239,68,68,0.10);color:var(--color-error);"><i class="fas fa-sign-out-alt"></i></div>
-                        <div class="info">
-                            <div class="title" style="color:var(--color-error);">Log Out</div>
-                            <div class="desc">Sign out of your account</div>
+                        <div class="auth-footer">
+                            Don't have an account? <a id="gotoSignup">Sign Up</a>
                         </div>
-                        <i class="fas fa-chevron-right arrow"></i>
                     </div>
                 </div>
 
-                <div style="text-align:center;padding:var(--space-xl) 0 var(--space-lg);">
-                    <span style="font-size:0.7rem;color:var(--color-text-disabled);">Fundi Konnect v2.0.0</span>
+                <!-- ===== SIGNUP ===== -->
+                <div class="page" id="signup" data-page="signup">
+                    <div class="auth-page">
+                        <button class="back-btn" data-nav="onboarding"><i class="fas fa-arrow-left"></i></button>
+                        <div class="auth-header">
+                            <h2>Create Account</h2>
+                            <p>Join Fundi Konnect and start hiring with confidence.</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Mwangi" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Create a strong password" />
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+254 700 000 000" />
+                        </div>
+                        <button class="btn btn-secondary btn-block" id="signupBtn">Create Account</button>
+                        <div class="divider">or continue with</div>
+                        <div class="social-login">
+                            <div class="social-btn"><i class="fab fa-google"></i></div>
+                            <div class="social-btn"><i class="fab fa-apple"></i></div>
+                            <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+                        </div>
+                        <div class="auth-footer">
+                            Already have an account? <a id="gotoLogin">Sign In</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- ========== CATEGORIES (Hidden nav target) ========== -->
-            <div class="page" id="categories" data-page="categories">
-                <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;margin-bottom:var(--space-md);">📂 All Categories</h3>
-                <div class="categories-grid">
-                    <div class="cat-card" data-category="plumbing"><div class="icon">🔧</div><span class="label">Plumbing</span><span class="count">142 fundis</span></div>
-                    <div class="cat-card" data-category="electrical"><div class="icon">⚡</div><span class="label">Electrical</span><span class="count">98 fundis</span></div>
-                    <div class="cat-card" data-category="carpentry"><div class="icon">🪚</div><span class="label">Carpentry</span><span class="count">76 fundis</span></div>
-                    <div class="cat-card" data-category="painting"><div class="icon">🎨</div><span class="label">Painting</span><span class="count">63 fundis</span></div>
-                    <div class="cat-card" data-category="cleaning"><div class="icon">🧹</div><span class="label">Cleaning</span><span class="count">54 fundis</span></div>
-                    <div class="cat-card" data-category="mechanics"><div class="icon">🔩</div><span class="label">Mechanics</span><span class="count">41 fundis</span></div>
-                    <div class="cat-card" data-category="solar"><div class="icon">☀️</div><span class="label">Solar</span><span class="count">29 fundis</span></div>
-                    <div class="cat-card" data-category="cctv"><div class="icon">📹</div><span class="label">CCTV</span><span class="count">37 fundis</span></div>
-                    <div class="cat-card" data-category="networking"><div class="icon">🌐</div><span class="label">Networking</span><span class="count">22 fundis</span></div>
-                </div>
-            </div>
+                <!-- ===== HOME ===== -->
+                <div class="page" id="home" data-page="home">
+                    <div class="home-header">
+                        <div class="greeting">
+                            <h3>👋 Hello, James</h3>
+                            <p>Find the best fundis near you</p>
+                        </div>
+                        <div class="avatar" id="profileAvatar">JM</div>
+                    </div>
 
-            <!-- ========== NOTIFICATIONS ========== -->
-            <div class="page" id="notifications" data-page="notifications">
-                <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
-                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="profile"><i class="fas fa-arrow-left"></i></button>
-                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">🔔 Notifications</h3>
-                </div>
-                <div class="notif-item">
-                    <div class="notif-icon green"><i class="fas fa-check-circle"></i></div>
-                    <div class="notif-content">
-                        <div class="title">Job Completed</div>
-                        <div class="desc">Your plumbing job with James Mwangi has been completed successfully.</div>
-                        <div class="time">2 hours ago</div>
+                    <div class="search-bar-home">
+                        <input type="text" placeholder="Search for a fundi..." id="homeSearchInput" />
+                        <button class="search-btn" id="homeSearchBtn"><i class="fas fa-search"></i> Search</button>
                     </div>
-                    <div class="notif-dot"></div>
-                </div>
-                <div class="notif-item">
-                    <div class="notif-icon blue"><i class="fas fa-user-plus"></i></div>
-                    <div class="notif-content">
-                        <div class="title">New Fundi Available</div>
-                        <div class="desc">A new electrician, Samuel Ochieng, has joined near your area.</div>
-                        <div class="time">5 hours ago</div>
-                    </div>
-                    <div class="notif-dot"></div>
-                </div>
-                <div class="notif-item">
-                    <div class="notif-icon orange"><i class="fas fa-wallet"></i></div>
-                    <div class="notif-content">
-                        <div class="title">Payment Received</div>
-                        <div class="desc">You received KSH 1,200 from John Doe for carpentry work.</div>
-                        <div class="time">Yesterday</div>
-                    </div>
-                    <div class="notif-dot read"></div>
-                </div>
-                <div class="notif-item">
-                    <div class="notif-icon red"><i class="fas fa-exclamation-triangle"></i></div>
-                    <div class="notif-content">
-                        <div class="title">Booking Reminder</div>
-                        <div class="desc">Your booking with Amina Kariuki is scheduled for tomorrow at 9 AM.</div>
-                        <div class="time">Yesterday</div>
-                    </div>
-                    <div class="notif-dot read"></div>
-                </div>
-            </div>
 
-            <!-- ========== WALLET ========== -->
-            <div class="page" id="wallet" data-page="wallet">
-                <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
-                    <button class="back-btn" style="position:static;width:40px;height:40px;" data-nav="profile"><i class="fas fa-arrow-left"></i></button>
-                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;">💳 Wallet</h3>
-                </div>
-                <div class="wallet-balance">
-                    <div class="label">Available Balance</div>
-                    <div class="amount">KSH 12,450</div>
-                    <div class="sub">📈 +8.5% from last month</div>
-                </div>
-                <div class="wallet-actions">
-                    <div class="wa"><div class="icon">📤</div><div class="label">Send</div></div>
-                    <div class="wa"><div class="icon">📥</div><div class="label">Receive</div></div>
-                    <div class="wa"><div class="icon">💳</div><div class="label">Withdraw</div></div>
-                </div>
-                <h5 style="font-family:var(--font-heading);font-weight:600;margin-bottom:var(--space-md);">Recent Transactions</h5>
-                <div class="transaction-item">
-                    <div class="left">
-                        <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
-                        <div class="info"><div class="name">Payment from John</div><div class="date">Today, 10:30 AM</div></div>
+                    <div class="quick-categories">
+                        <div class="cat-item" data-category="plumbing">
+                            <div class="icon plumbing"><i class="fas fa-wrench"></i></div>
+                            <span class="label">Plumbing</span>
+                        </div>
+                        <div class="cat-item" data-category="electrical">
+                            <div class="icon electrical"><i class="fas fa-bolt"></i></div>
+                            <span class="label">Electrical</span>
+                        </div>
+                        <div class="cat-item" data-category="carpentry">
+                            <div class="icon carpentry"><i class="fas fa-hammer"></i></div>
+                            <span class="label">Carpentry</span>
+                        </div>
+                        <div class="cat-item" data-category="painting">
+                            <div class="icon painting"><i class="fas fa-paint-brush"></i></div>
+                            <span class="label">Painting</span>
+                        </div>
                     </div>
-                    <div class="amount credit">+KSH 1,200</div>
-                </div>
-                <div class="transaction-item">
-                    <div class="left">
-                        <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
-                        <div class="info"><div class="name">Booking fee</div><div class="date">Yesterday, 4:15 PM</div></div>
-                    </div>
-                    <div class="amount debit">-KSH 450</div>
-                </div>
-                <div class="transaction-item">
-                    <div class="left">
-                        <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
-                        <div class="info"><div class="name">Payment from Amina</div><div class="date">Yesterday, 2:00 PM</div></div>
-                    </div>
-                    <div class="amount credit">+KSH 800</div>
-                </div>
-                <div class="transaction-item" style="border-bottom:none;">
-                    <div class="left">
-                        <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
-                        <div class="info"><div class="name">Withdrawal</div><div class="date">2 days ago</div></div>
-                    </div>
-                    <div class="amount debit">-KSH 2,000</div>
-                </div>
-            </div>
 
-            <!-- ========== FUNDI PROFILE (modal) ========== -->
-            <!-- Rendered dynamically -->
+                    <div class="home-grid">
+                        <div class="col">
+                            <div class="section-header">
+                                <h4>🔥 Top Rated Fundis</h4>
+                                <span class="see-all" id="seeAllFundis">See all →</span>
+                            </div>
+                            <div class="fundi-grid" id="topFundis">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="section-header">
+                                <h4>📋 Recent Jobs</h4>
+                                <span class="see-all">View all</span>
+                            </div>
+                            <div class="job-list">
+                                <div class="job-item">
+                                    <div class="info">
+                                        <div class="title">Plumbing Installation</div>
+                                        <div class="sub">James Mwangi • 2 hrs ago</div>
+                                    </div>
+                                    <span class="status completed">Completed</span>
+                                </div>
+                                <div class="job-item">
+                                    <div class="info">
+                                        <div class="title">Electrical Repair</div>
+                                        <div class="sub">Amina Kariuki • Yesterday</div>
+                                    </div>
+                                    <span class="status progress">In Progress</span>
+                                </div>
+                                <div class="job-item">
+                                    <div class="info">
+                                        <div class="title">Carpentry Custom</div>
+                                        <div class="sub">Samuel Ochieng • 3 days ago</div>
+                                    </div>
+                                    <span class="status pending">Pending</span>
+                                </div>
+                                <div class="job-item">
+                                    <div class="info">
+                                        <div class="title">Painting Service</div>
+                                        <div class="sub">Grace Wanjiru • 5 days ago</div>
+                                    </div>
+                                    <span class="status completed">Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        </div>
+                <!-- ===== SEARCH ===== -->
+                <div class="page" id="search" data-page="search">
+                    <div class="search-page-header">
+                        <h3>🔍 Find a Fundi</h3>
+                        <div class="search-bar-home">
+                            <input type="text" placeholder="Search by name, skill, or location..." id="searchInput" />
+                            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="category-pills scroll-x" id="searchPills">
+                        <span class="pill active">All</span>
+                        <span class="pill">Plumbing</span>
+                        <span class="pill">Electrical</span>
+                        <span class="pill">Carpentry</span>
+                        <span class="pill">Painting</span>
+                        <span class="pill">Cleaning</span>
+                        <span class="pill">Mechanics</span>
+                        <span class="pill">Solar</span>
+                    </div>
+                    <div class="search-results-grid" id="searchResults">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- ===== CATEGORIES ===== -->
+                <div class="page" id="categories" data-page="categories">
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;margin-bottom:var(--space-md);">📂 All Categories</h3>
+                    <div class="categories-grid">
+                        <div class="cat-card" data-category="plumbing"><div class="icon">🔧</div><span class="label">Plumbing</span><span class="count">142 fundis</span></div>
+                        <div class="cat-card" data-category="electrical"><div class="icon">⚡</div><span class="label">Electrical</span><span class="count">98 fundis</span></div>
+                        <div class="cat-card" data-category="carpentry"><div class="icon">🪚</div><span class="label">Carpentry</span><span class="count">76 fundis</span></div>
+                        <div class="cat-card" data-category="painting"><div class="icon">🎨</div><span class="label">Painting</span><span class="count">63 fundis</span></div>
+                        <div class="cat-card" data-category="cleaning"><div class="icon">🧹</div><span class="label">Cleaning</span><span class="count">54 fundis</span></div>
+                        <div class="cat-card" data-category="mechanics"><div class="icon">🔩</div><span class="label">Mechanics</span><span class="count">41 fundis</span></div>
+                        <div class="cat-card" data-category="solar"><div class="icon">☀️</div><span class="label">Solar</span><span class="count">29 fundis</span></div>
+                        <div class="cat-card" data-category="cctv"><div class="icon">📹</div><span class="label">CCTV</span><span class="count">37 fundis</span></div>
+                        <div class="cat-card" data-category="networking"><div class="icon">🌐</div><span class="label">Networking</span><span class="count">22 fundis</span></div>
+                    </div>
+                </div>
+
+                <!-- ===== AI ASSISTANT ===== -->
+                <div class="page" id="ai" data-page="ai">
+                    <div class="ai-chat">
+                        <div class="ai-header">
+                            <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="ai-info">
+                                <h4>Fundi AI Assistant</h4>
+                                <p>Powered by Fundi Konnect AI</p>
+                                <span class="status"><span class="pulse-dot"></span> Online</span>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="msg bot">
+                                Hello! I'm your Fundi AI assistant. 🚀<br />
+                                I can help you find the right fundi, estimate costs, diagnose issues, and more.
+                                <span class="time">Just now</span>
+                            </div>
+                            <div class="msg bot">
+                                Try asking me: "Find a plumber near me" or "How much to fix a leaking pipe?"
+                                <span class="time">Just now</span>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Ask me anything..." id="chatInput" />
+                            <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+                            <button class="send-btn" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CHAT (Direct) ===== -->
+                <div class="page" id="chat" data-page="chat">
+                    <div class="chat-direct">
+                        <div class="chat-header">
+                            <div class="avatar" style="background:var(--color-primary-gradient);">JM</div>
+                            <div class="info">
+                                <div class="name">James Mwangi</div>
+                                <div class="status"><span class="dot"></span> Online</div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessagesList">
+                            <div class="msg bot">
+                                Hi James, I'm available for the plumbing job today. What time works for you?
+                                <span class="time">10:32 AM</span>
+                            </div>
+                            <div class="msg user">
+                                Great! Can you come at 2 PM?
+                                <span class="time">10:35 AM</span>
+                            </div>
+                            <div class="msg bot">
+                                Sure, I'll be there at 2 PM. See you then!
+                                <span class="time">10:36 AM</span>
+                            </div>
+                            <div class="msg user">
+                                Perfect. I'll send you the address.
+                                <span class="time">10:37 AM</span>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type a message..." id="chatMessageInput" />
+                            <button class="send-btn" id="chatMessageSend"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== NOTIFICATIONS ===== -->
+                <div class="page" id="notifications" data-page="notifications">
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;margin-bottom:var(--space-lg);">🔔 Notifications</h3>
+                    <div class="notif-item">
+                        <div class="notif-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="notif-content">
+                            <div class="title">Job Completed</div>
+                            <div class="desc">Your plumbing job with James Mwangi has been completed successfully.</div>
+                            <div class="time">2 hours ago</div>
+                        </div>
+                        <div class="notif-dot"></div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-icon blue"><i class="fas fa-user-plus"></i></div>
+                        <div class="notif-content">
+                            <div class="title">New Fundi Available</div>
+                            <div class="desc">A new electrician, Samuel Ochieng, has joined near your area.</div>
+                            <div class="time">5 hours ago</div>
+                        </div>
+                        <div class="notif-dot"></div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-icon orange"><i class="fas fa-wallet"></i></div>
+                        <div class="notif-content">
+                            <div class="title">Payment Received</div>
+                            <div class="desc">You received KSH 1,200 from John Doe for carpentry work.</div>
+                            <div class="time">Yesterday</div>
+                        </div>
+                        <div class="notif-dot read"></div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="notif-content">
+                            <div class="title">Booking Reminder</div>
+                            <div class="desc">Your booking with Amina Kariuki is scheduled for tomorrow at 9 AM.</div>
+                            <div class="time">Yesterday</div>
+                        </div>
+                        <div class="notif-dot read"></div>
+                    </div>
+                </div>
+
+                <!-- ===== WALLET ===== -->
+                <div class="page" id="wallet" data-page="wallet">
+                    <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;margin-bottom:var(--space-lg);">💳 Wallet</h3>
+                    <div class="wallet-balance">
+                        <div class="label">Available Balance</div>
+                        <div class="amount">KSH 12,450</div>
+                        <div class="sub">📈 +8.5% from last month</div>
+                    </div>
+                    <div class="wallet-actions">
+                        <div class="wa"><div class="icon">📤</div><div class="label">Send</div></div>
+                        <div class="wa"><div class="icon">📥</div><div class="label">Receive</div></div>
+                        <div class="wa"><div class="icon">💳</div><div class="label">Withdraw</div></div>
+                    </div>
+                    <h5 style="font-family:var(--font-heading);font-weight:600;margin-bottom:var(--space-md);">Recent Transactions</h5>
+                    <div class="transaction-item">
+                        <div class="left">
+                            <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
+                            <div class="info"><div class="name">Payment from John</div><div class="date">Today, 10:30 AM</div></div>
+                        </div>
+                        <div class="amount credit">+KSH 1,200</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="left">
+                            <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
+                            <div class="info"><div class="name">Booking fee</div><div class="date">Yesterday, 4:15 PM</div></div>
+                        </div>
+                        <div class="amount debit">-KSH 450</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="left">
+                            <div class="icon credit"><i class="fas fa-arrow-down"></i></div>
+                            <div class="info"><div class="name">Payment from Amina</div><div class="date">Yesterday, 2:00 PM</div></div>
+                        </div>
+                        <div class="amount credit">+KSH 800</div>
+                    </div>
+                    <div class="transaction-item" style="border-bottom:none;">
+                        <div class="left">
+                            <div class="icon debit"><i class="fas fa-arrow-up"></i></div>
+                            <div class="info"><div class="name">Withdrawal</div><div class="date">2 days ago</div></div>
+                        </div>
+                        <div class="amount debit">-KSH 2,000</div>
+                    </div>
+                </div>
+
+                <!-- ===== PROFILE ===== -->
+                <div class="page" id="profile" data-page="profile">
+                    <div class="profile-header-card">
+                        <div class="avatar" style="background:var(--color-primary-gradient);">JM</div>
+                        <h3>James Mwangi</h3>
+                        <p>james@example.com · +254 700 000 000</p>
+                        <div class="badges">
+                            <span class="verified">✅ Verified</span>
+                            <span class="rating">⭐ 4.9</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-item" onclick="navigateTo('wallet')">
+                            <div class="icon"><i class="fas fa-wallet"></i></div>
+                            <div class="info">
+                                <div class="title">Wallet</div>
+                                <div class="desc">KSH 12,450.00 balance</div>
+                            </div>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="settings-item" onclick="navigateTo('notifications')">
+                            <div class="icon"><i class="fas fa-bell"></i></div>
+                            <div class="info">
+                                <div class="title">Notifications</div>
+                                <div class="desc">3 unread messages</div>
+                            </div>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="settings-item">
+                            <div class="icon"><i class="fas fa-moon"></i></div>
+                            <div class="info">
+                                <div class="title">Dark Mode</div>
+                                <div class="desc">Switch theme</div>
+                            </div>
+                            <div class="toggle" id="darkModeToggle"></div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="info">
+                                <div class="title">Privacy &amp; Security</div>
+                                <div class="desc">Manage your data</div>
+                            </div>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="settings-item">
+                            <div class="icon"><i class="fas fa-life-ring"></i></div>
+                            <div class="info">
+                                <div class="title">Help &amp; Support</div>
+                                <div class="desc">FAQs, contact us</div>
+                            </div>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="settings-item">
+                            <div class="icon danger"><i class="fas fa-sign-out-alt"></i></div>
+                            <div class="info">
+                                <div class="title danger">Log Out</div>
+                                <div class="desc">Sign out of your account</div>
+                            </div>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                    </div>
+
+                    <div style="text-align:center;padding:var(--space-xl) 0 var(--space-lg);">
+                        <span style="font-size:0.75rem;color:var(--color-text-disabled);">Fundi Konnect v2.0.0</span>
+                    </div>
+                </div>
+
+            </div><!-- /page-container -->
+        </div><!-- /app-layout -->
 
         <!-- ==========================================================
-        BOTTOM NAVIGATION
-        ========================================================== -->
-        <nav class="bottom-nav" id="bottomNav">
-            <button class="nav-item active" data-nav="home" data-label="Home">
-                <i class="fas fa-home icon"></i>
-                <span class="label">Home</span>
-            </button>
-            <button class="nav-item" data-nav="search" data-label="Search">
-                <i class="fas fa-search icon"></i>
-                <span class="label">Search</span>
-            </button>
-            <button class="nav-item" data-nav="ai" data-label="AI">
-                <i class="fas fa-robot icon"></i>
-                <span class="label">AI</span>
-            </button>
-            <button class="nav-item" data-nav="chat" data-label="Chat">
-                <i class="fas fa-comment-dots icon"></i>
-                <span class="label">Chat</span>
-                <span class="badge">2</span>
-            </button>
-            <button class="nav-item" data-nav="profile" data-label="Profile">
-                <i class="fas fa-user icon"></i>
-                <span class="label">Profile</span>
-            </button>
-        </nav>
-
-        <!-- ==========================================================
-        MODAL SHEET (Booking / Profile)
+        MODAL
         ========================================================== -->
         <div class="modal-overlay" id="modalOverlay">
             <div class="modal-sheet" id="modalSheet">
@@ -2437,10 +3172,11 @@
                 </div>
             </div>
         </div>
-    </div>
+
+    </div><!-- /app -->
 
     <!-- ==========================================================
-    JAVASCRIPT — Full App Logic
+    JAVASCRIPT
     ========================================================== -->
     <script>
         (function() {
@@ -2526,9 +3262,8 @@
             // DOM REFS
             // ==========================================================
             const pages = document.querySelectorAll('.page');
-            const navItems = document.querySelectorAll('.nav-item');
+            const navItems = document.querySelectorAll('.sidebar .nav-item');
             const pageContainer = document.getElementById('pageContainer');
-            const bottomNav = document.getElementById('bottomNav');
             const modalOverlay = document.getElementById('modalOverlay');
             const modalContent = document.getElementById('modalContent');
 
@@ -2536,21 +3271,16 @@
             // NAVIGATION
             // ==========================================================
             function navigateTo(pageId, fromNav = false) {
-                // If not logged in and trying to access protected pages, redirect to login
                 const protectedPages = ['home', 'search', 'ai', 'chat', 'profile', 'categories', 'notifications', 'wallet'];
                 if (protectedPages.includes(pageId) && !isLoggedIn && pageId !== 'splash' && pageId !== 'onboarding' &&
                     pageId !== 'login' && pageId !== 'signup') {
                     pageId = 'login';
                 }
 
-                // Hide all pages
                 pages.forEach(p => p.classList.remove('active'));
-
-                // Show target page
                 const target = document.getElementById(pageId);
                 if (target) {
                     target.classList.add('active');
-                    // Re-trigger animation
                     target.style.animation = 'none';
                     requestAnimationFrame(() => {
                         target.style.animation = '';
@@ -2559,23 +3289,15 @@
 
                 currentPage = pageId;
 
-                // Update nav
                 navItems.forEach(item => {
                     const nav = item.dataset.nav;
                     item.classList.toggle('active', nav === pageId);
                 });
 
-                // Scroll to top
                 pageContainer.scrollTop = 0;
 
-                // Hide/show bottom nav
-                const hideNavPages = ['splash', 'onboarding', 'login', 'signup'];
-                bottomNav.style.display = hideNavPages.includes(pageId) ? 'none' : 'flex';
-
-                // Close modal if open
                 modalOverlay.classList.remove('open');
 
-                // If home, render fundis
                 if (pageId === 'home') {
                     renderTopFundis();
                 }
@@ -2584,28 +3306,14 @@
                 }
             }
 
-            // Expose for inline onclick
             window.navigateTo = navigateTo;
 
             // ==========================================================
             // NAV ITEM CLICKS
             // ==========================================================
             navItems.forEach(item => {
-                item.addEventListener('click', function(e) {
+                item.addEventListener('click', function() {
                     const nav = this.dataset.nav;
-                    // Ripple
-                    const rect = this.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const ripple = document.createElement('span');
-                    ripple.className = 'ripple-nav';
-                    const size = Math.max(rect.width, rect.height) * 0.5;
-                    ripple.style.width = ripple.style.height = size + 'px';
-                    ripple.style.left = (x - size / 2) + 'px';
-                    ripple.style.top = (y - size / 2) + 'px';
-                    this.appendChild(ripple);
-                    setTimeout(() => ripple.remove(), 600);
-
                     if (nav && nav !== currentPage) {
                         navigateTo(nav, true);
                     }
@@ -2678,7 +3386,6 @@
                 navigateTo('home');
             });
 
-            // Enter key on login/signup
             document.querySelectorAll('#login input, #signup input').forEach(input => {
                 input.addEventListener('keydown', function(e) {
                     if (e.key === 'Enter') {
@@ -2727,17 +3434,17 @@
                 );
                 if (filtered.length === 0) {
                     container.innerHTML =
-                        `<div style="text-align:center;padding:var(--space-2xl) 0;color:var(--color-text-secondary);"><i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:var(--space-md);"></i>No fundis found. Try adjusting your search.</div>`;
+                        `<div style="text-align:center;padding:var(--space-2xl) 0;color:var(--color-text-secondary);grid-column:1/-1;"><i class="fas fa-search" style="font-size:2.5rem;display:block;margin-bottom:var(--space-md);"></i>No fundis found. Try adjusting your search.</div>`;
                     return;
                 }
                 container.innerHTML = filtered.map(f => `
-                        <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--color-surface);border-radius:var(--radius-md);border:1px solid var(--color-border);margin-bottom:var(--space-sm);cursor:pointer;" onclick="openFundiProfile(${f.id})">
-                            <div style="width:48px;height:48px;border-radius:50%;background:${f.color};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem;flex-shrink:0;">${f.avatar}</div>
-                            <div style="flex:1;">
-                                <div style="font-weight:600;">${f.name}</div>
-                                <div style="font-size:0.8rem;color:var(--color-text-secondary);">${f.skill} • ⭐ ${f.rating} • ${f.distance}</div>
+                        <div class="result-item" onclick="openFundiProfile(${f.id})">
+                            <div class="avatar" style="background:${f.color};">${f.avatar}</div>
+                            <div class="info">
+                                <div class="name">${f.name}</div>
+                                <div class="meta">${f.skill} • ⭐ ${f.rating} • ${f.distance}</div>
                             </div>
-                            <div style="font-family:var(--font-numbers);font-weight:700;color:var(--color-primary);">KSH ${f.price}</div>
+                            <div class="price">KSH ${f.price}</div>
                         </div>
                     `).join('');
             }
@@ -2753,7 +3460,6 @@
                 }
             });
 
-            // Search pills
             document.querySelectorAll('#searchPills .pill').forEach(pill => {
                 pill.addEventListener('click', function() {
                     document.querySelectorAll('#searchPills .pill').forEach(p => p.classList.remove('active'));
@@ -2768,7 +3474,6 @@
                 });
             });
 
-            // Home search
             document.getElementById('homeSearchBtn').addEventListener('click', function() {
                 const val = document.getElementById('homeSearchInput').value.trim();
                 if (val) {
@@ -2785,7 +3490,6 @@
                 }
             });
 
-            // See all fundis
             document.getElementById('seeAllFundis').addEventListener('click', function() {
                 navigateTo('search');
             });
@@ -2810,7 +3514,6 @@
                 if (!text) return;
                 addChatMessage(text, true);
                 input.value = '';
-                // Bot response
                 setTimeout(() => {
                     const response = chatResponses[Math.floor(Math.random() * chatResponses.length)];
                     addChatMessage(response, false);
@@ -2823,7 +3526,6 @@
                 }
             });
 
-            // Voice button
             const voiceBtn = document.getElementById('voiceBtn');
             let isRecording = false;
             voiceBtn.addEventListener('click', function() {
@@ -2841,7 +3543,7 @@
             });
 
             // ==========================================================
-            // CHAT MESSAGES (direct chat)
+            // CHAT DIRECT
             // ==========================================================
             document.getElementById('chatMessageSend').addEventListener('click', function() {
                 const input = document.getElementById('chatMessageInput');
@@ -2849,20 +3551,17 @@
                 if (!text) return;
                 const container = document.getElementById('chatMessagesList');
                 const msg = document.createElement('div');
-                msg.style.cssText =
-                    'max-width:80%;padding:10px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-md);border-bottom-right-radius:4px;align-self:flex-end;font-size:0.9rem;';
+                msg.className = 'msg user';
                 const now = new Date();
                 const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                msg.innerHTML = `${text}<span style="display:block;font-size:0.6rem;opacity:0.7;margin-top:4px;text-align:right;">${time}</span>`;
+                msg.innerHTML = `${text}<span class="time">${time}</span>`;
                 container.appendChild(msg);
                 input.value = '';
                 container.scrollTop = container.scrollHeight;
 
-                // Auto-reply
                 setTimeout(() => {
                     const reply = document.createElement('div');
-                    reply.style.cssText =
-                        'max-width:80%;padding:10px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);border-bottom-left-radius:4px;align-self:flex-start;font-size:0.9rem;';
+                    reply.className = 'msg bot';
                     const replies = [
                         'Got it! I\'ll be there on time. 👍',
                         'Thanks for confirming! See you soon.',
@@ -2871,7 +3570,7 @@
                         'Sure, I\'m on my way! 🚗'
                     ];
                     reply.innerHTML =
-                        `${replies[Math.floor(Math.random() * replies.length)]}<span style="display:block;font-size:0.6rem;color:var(--color-text-disabled);margin-top:4px;">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;
+                        `${replies[Math.floor(Math.random() * replies.length)]}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;
                     container.appendChild(reply);
                     container.scrollTop = container.scrollHeight;
                 }, 800 + Math.random() * 700);
@@ -2884,14 +3583,13 @@
             });
 
             // ==========================================================
-            // DARK MODE TOGGLE
+            // DARK MODE
             // ==========================================================
             const darkToggle = document.getElementById('darkModeToggle');
             darkToggle.addEventListener('click', function() {
                 darkMode = !darkMode;
                 document.body.classList.toggle('dark-mode', darkMode);
                 this.classList.toggle('active', darkMode);
-                // Update status bar icons
                 const icons = document.querySelector('.status-bar .icons');
                 if (darkMode) {
                     icons.innerHTML = '<i class="fas fa-moon"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i>';
@@ -2910,29 +3608,29 @@
                         <div style="text-align:center;padding:var(--space-md) 0;">
                             <div style="width:80px;height:80px;border-radius:50%;background:${fundi.color};margin:0 auto var(--space-md);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;">${fundi.avatar}</div>
                             <h3 style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;">${fundi.name}</h3>
-                            <p style="color:var(--color-text-secondary);font-size:0.9rem;">${fundi.skill} • ⭐ ${fundi.rating}</p>
-                            <p style="color:var(--color-text-secondary);font-size:0.85rem;">${fundi.jobs} jobs completed • ${fundi.distance} away</p>
+                            <p style="color:var(--color-text-secondary);font-size:0.95rem;">${fundi.skill} • ⭐ ${fundi.rating}</p>
+                            <p style="color:var(--color-text-secondary);font-size:0.9rem;">${fundi.jobs} jobs completed • ${fundi.distance} away</p>
                             <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-top:var(--space-sm);">
-                                <span style="padding:4px 14px;background:${fundi.online ? 'var(--color-success)' : 'var(--color-offline)'};color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">${fundi.online ? '● Online' : '○ Offline'}</span>
-                                <span style="padding:4px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;">Verified</span>
+                                <span style="padding:4px 14px;background:${fundi.online ? 'var(--color-success)' : 'var(--color-offline)'};color:#fff;border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;">${fundi.online ? '● Online' : '○ Offline'}</span>
+                                <span style="padding:4px 14px;background:var(--color-primary-gradient);color:#fff;border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;">Verified</span>
                             </div>
                         </div>
                         <div style="margin:var(--space-md) 0;">
-                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.9rem;margin-bottom:var(--space-sm);">About</h5>
-                            <p style="font-size:0.9rem;color:var(--color-text-secondary);">Experienced ${fundi.skill.toLowerCase()} professional with over ${Math.floor(fundi.jobs / 20)} years of experience. Trusted by ${fundi.jobs} customers.</p>
+                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.95rem;margin-bottom:var(--space-sm);">About</h5>
+                            <p style="font-size:0.95rem;color:var(--color-text-secondary);">Experienced ${fundi.skill.toLowerCase()} professional with over ${Math.floor(fundi.jobs / 20)} years of experience. Trusted by ${fundi.jobs} customers.</p>
                         </div>
                         <div style="margin:var(--space-md) 0;">
-                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.9rem;margin-bottom:var(--space-sm);">Skills</h5>
+                            <h5 style="font-family:var(--font-heading);font-weight:600;font-size:0.95rem;margin-bottom:var(--space-sm);">Skills</h5>
                             <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);">
-                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">${fundi.skill}</span>
-                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Installation</span>
-                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Repairs</span>
-                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.75rem;font-weight:500;">Maintenance</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.8rem;font-weight:500;">${fundi.skill}</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.8rem;font-weight:500;">Installation</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.8rem;font-weight:500;">Repairs</span>
+                                <span style="padding:4px 14px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:0.8rem;font-weight:500;">Maintenance</span>
                             </div>
                         </div>
-                        <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg);">
-                            <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="openBooking(${fundi.id})">📅 Book Now</button>
-                            <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="closeModal()"><i class="fas fa-times"></i> Close</button>
+                        <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg);flex-wrap:wrap;">
+                            <button class="btn btn-primary" style="flex:1;justify-content:center;min-width:140px;" onclick="openBooking(${fundi.id})">📅 Book Now</button>
+                            <button class="btn btn-outline" style="flex:1;justify-content:center;min-width:100px;" onclick="closeModal()"><i class="fas fa-times"></i> Close</button>
                         </div>
                     `;
                 modalOverlay.classList.add('open');
@@ -2943,7 +3641,7 @@
             };
 
             // ==========================================================
-            // BOOKING MODAL
+            // BOOKING
             // ==========================================================
             window.openBooking = function(id) {
                 const fundi = fundisData.find(f => f.id === id);
@@ -2996,13 +3694,12 @@
                     `;
             };
 
-            // Close modal on overlay click
             modalOverlay.addEventListener('click', function(e) {
                 if (e.target === this) closeModal();
             });
 
             // ==========================================================
-            // CATEGORY CLICKS (Home)
+            // CATEGORY CLICKS
             // ==========================================================
             document.querySelectorAll('.cat-item[data-category]').forEach(item => {
                 item.addEventListener('click', function() {
@@ -3012,7 +3709,6 @@
                         document.getElementById('searchInput').value = cat.charAt(0).toUpperCase() + cat
                             .slice(1);
                         document.getElementById('searchBtn').click();
-                        // Activate pill
                         document.querySelectorAll('#searchPills .pill').forEach(p => p.classList.remove(
                         'active'));
                         document.querySelectorAll('#searchPills .pill').forEach(p => {
@@ -3024,9 +3720,6 @@
                 });
             });
 
-            // ==========================================================
-            // CATEGORIES GRID CLICKS
-            // ==========================================================
             document.querySelectorAll('.categories-grid .cat-card').forEach(card => {
                 card.addEventListener('click', function() {
                     const cat = this.dataset.category;
@@ -3059,29 +3752,23 @@
             setInterval(updateStatusTime, 30000);
 
             // ==========================================================
-            // KEYBOARD SHORTCUT: Escape to close modal
+            // KEYBOARD: ESCAPE
             // ==========================================================
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape') closeModal();
             });
 
             // ==========================================================
-            // INIT: Show splash, pre-render
+            // INIT
             // ==========================================================
-            // Ensure splash is shown first
             pages.forEach(p => p.classList.remove('active'));
             document.getElementById('splash').classList.add('active');
-            bottomNav.style.display = 'none';
 
-            // Pre-render fundis
             renderTopFundis();
             renderSearchResults('');
 
-            // Auto-login for demo after onboarding
-            // (user clicks login or signup)
-
-            console.log('🚀 Fundi Konnect App Loaded');
-            console.log('📱 v2.0.0 — Multi-page APK-style experience');
+            console.log('🚀 Fundi Konnect — Laptop Optimized');
+            console.log('📱 v2.0.0 · Multi-page with sidebar navigation');
 
         })();
     </script>
